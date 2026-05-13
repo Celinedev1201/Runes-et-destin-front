@@ -1,8 +1,9 @@
 export default function NavMobile() {
   return (
     <>
-      <div className="w-full bg-[#070F24] h-12 flex items-center justify-between !px-4">
+      <div className="w-full bg-[#070F24] h-13 flex items-center justify-between px-4!">
         <img src="/src/assets/images/logo_runes.svg" alt="Logo Runes" className="w-10" />
+
 
         <nav className="flex items-center gap-3">
          
@@ -20,6 +21,8 @@ export default function NavMobile() {
     
         </nav>
       </div>
+      <div className="py-1!"></div>
+       <div className="h-0.5 w-full bg-linear-to-r from-transparent via-[#EFBB6F] to-transparent" />
     </>
   );
 }
