@@ -6,12 +6,14 @@ export default function NavWeb() {
           <img src="/src/assets/images/logo_runes.svg" alt="Logo Runes" className="w-14" />
           <div className="leading-tight text-[#EFBB6F]">
             <h1 className="text-2xl! font-semibold">Les runes</h1>
-            <h6 className="text-lg uppercase">d'esotheos</h6>
+            <h6 className="font-semibold">d'esotheos</h6>
           </div>
         </div>
 
 
         <nav className="flex items-center gap-3">
+
+          
          
             <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F]">
               <svg height="20" width="20" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
