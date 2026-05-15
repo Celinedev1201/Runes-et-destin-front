@@ -1,6 +1,5 @@
 import NavMobile from "./NavMobile";
 import NavWeb from "./NavWeb";
-import Separateur from "../deco/Separateur";
 
 export default function Navbar() {
   return (
@@ -8,7 +7,6 @@ export default function Navbar() {
     <header className="w-full">
       <NavMobile />
       <NavWeb />
-      <Separateur />
       </header>
     </>
   );
