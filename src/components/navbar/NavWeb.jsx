@@ -10,7 +10,6 @@ export default function NavWeb() {
       <div className="hidden lg:flex w-full bg-[#070F24]/90 h-20 items-center justify-between px-4!">
         <LogoText />
         <MenuNav />
-
         <ButtonsNav />
       </div>
     </>
