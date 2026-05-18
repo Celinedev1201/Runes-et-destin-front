@@ -29,7 +29,7 @@ export default function HomeHero() {
       </div>
 
       {/* TIRAGE DU JOUR */}
-      <div className="hidden lg:block absolute right-12 top-[45%] -translate-y-1/2 z-20">
+      <div className="hidden lg:block absolute right-12! pt-28! lg:pt-30! z-20">
         <HomeCard
           icon="ᚱ"
           title="Tirage du jour"
