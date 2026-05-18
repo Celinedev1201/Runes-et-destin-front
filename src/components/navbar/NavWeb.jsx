@@ -1,6 +1,6 @@
 import MenuNav from "./MenuNav";
 import LogoNav from "../deco/LogoText";
-import Separateur from "../deco/Separateur";
+import Separator from "../deco/Separator";
 import LogoText from "../deco/LogoText";
 import ButtonsNav from "./ButtonsNav";
 
@@ -12,7 +12,7 @@ export default function NavWeb() {
       <ButtonsNav />
 
       <div className="absolute bottom-0 left-0 w-full">
-        <Separateur />
+        <Separator />
       </div>
     </div>
   );

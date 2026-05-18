@@ -1,4 +1,4 @@
-export default function Separateur() {
+export default function Separator() {
   return (
 <div>
   <div className="py-1!"></div>

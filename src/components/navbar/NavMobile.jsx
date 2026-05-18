@@ -1,4 +1,4 @@
-import Separateur from "../deco/Separateur";
+import Separator from "../deco/Separator";
 import LogoImg from "../deco/LogoImg";
 import ButtonsNav from "./ButtonsNav";
 
@@ -9,7 +9,7 @@ export default function NavMobile() {
       <ButtonsNav />
 
       <div className="absolute bottom-0 left-0 w-full">
-        <Separateur />
+        <Separator />
       </div>
     </div>
   );
