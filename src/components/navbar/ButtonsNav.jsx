@@ -4,7 +4,7 @@ export default function ButtonsNav() {
                  {/* NAVIGATION Mobile Tablette */}
          <nav className="lg:hidden flex items-center gap-3">
           {/* PANIER */}
-          <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F]">
+          <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F]  hover:border-white hover:text-white transition-colors active:border-[#CF9752] active:text-[#CF9752]">
             <svg
               height="20"
               width="20"
@@ -18,7 +18,7 @@ export default function ButtonsNav() {
             </svg>
           </button>
           {/* BURGER */}
-          <button className="flex h-9 w-9 items-center justify-center rounded-md border border-[#EFBB6F] text-[#EFBB6F]">
+          <button className="flex h-9 w-9 items-center justify-center rounded-md border border-[#EFBB6F] text-[#EFBB6F] hover:border-white hover:text-white transition-colors active:border-[#CF9752] active:text-[#CF9752]">
             <svg
               height="20"
               width="20"
@@ -36,7 +36,7 @@ export default function ButtonsNav() {
         {/* NAVIGATION WEB */}
       <nav className="hidden lg:flex items-center gap-3">
           {/* COMPTE */}
-          <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F]">
+          <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F] hover:border-white hover:text-white transition-colors active:border-[#CF9752] active:text-[#CF9752]">
             <svg
               height="20"
               width="20"
@@ -50,7 +50,7 @@ export default function ButtonsNav() {
             </svg>
           </button>
           {/* PANIER */}
-          <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F]">
+          <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F] hover:border-white hover:text-white transition-colors active:border-[#CF9752] active:text-[#CF9752]">
             <svg
               height="20"
               width="20"
