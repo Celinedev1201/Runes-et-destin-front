@@ -8,7 +8,7 @@ export default function HomeHero() {
     <>
       {/* TEXTE HERO */}
       <div className="absolute inset-0 z-10 flex items-start pt-28! lg:pt-30!">
-        <div className="w-full max-w-6xl mx-auto px-6! lg:px-10!">
+        <div className="w-full max-w-7xl mx-auto px-6! lg:px-10!">
           <div className="max-w-xl">
             <h1 className="font-serif text-white text-4xl md:text-5xl lg:text-6xl leading-tight uppercase">
               Découvrez <br />

@@ -4,8 +4,8 @@
   return (
         <>
           {/* CARTES BAS SUR L'IMAGE */}
-      <div className="absolute bottom-10 left-0 right-0 z-20 hidden md:flex justify-center">
-            <div className="w-full max-w-7xl px-6 lg:px-10 grid grid-cols-2 lg:grid-cols-5 gap-auto">
+      <div className="absolute bottom-24! left-0 right-0 z-20 hidden md:flex justify-center">
+            <div className="w-full max-w-7xl px-6! lg:px-10! grid grid-cols-2 lg:grid-cols-5 gap-auto">
           <HomeCard
             icon="☼"
             title="Tirage Gratuit"
