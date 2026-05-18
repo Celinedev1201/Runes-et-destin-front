@@ -1,0 +1,27 @@
+export default function ButtonGold({text, icon}) {
+  return (
+    <button
+      className="
+        px-6 py-2
+        rounded-[15px]
+        border border-[#CF9752]
+
+        bg-[linear-gradient(to_right,#FBCC8D,#D2A167)]
+
+        text-[#070F24] font-medium
+
+        transition
+
+        hover:text-[#070F24] hover:bg-white hover:border-[#CF9752]
+        active:text-[#070F24] active:underline active:bg-white active:border-[#CF9752]"
+    >
+        {icon && (
+        <span className="flex items-center text-[#070F24]">
+          {icon}
+        </span>
+      )}
+
+      <span>{text}</span>
+    </button>
+  );
+}
