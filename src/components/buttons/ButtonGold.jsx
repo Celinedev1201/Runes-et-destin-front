@@ -2,7 +2,7 @@ export default function ButtonGold({text, icon}) {
   return (
     <button
       className="
-        px-6 py-2
+        px-6! py-1!
         rounded-[15px]
         border border-[#CF9752]
 
@@ -10,10 +10,10 @@ export default function ButtonGold({text, icon}) {
 
         text-[#070F24] font-medium
 
-        transition
+        transition-all duration-200
 
-        hover:text-[#070F24] hover:bg-white hover:border-[#CF9752]
-        active:text-[#070F24] active:underline active:bg-white active:border-[#CF9752]"
+        hover:text-[#070F24] hover:bg-white! hover:border-[#CF9752]
+        active:text-[#070F24] active:underline active:bg-white! active:border-[#CF9752]"
     >
         {icon && (
         <span className="flex items-center text-[#070F24]">

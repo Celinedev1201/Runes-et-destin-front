@@ -3,7 +3,7 @@ export default function ButtonBlue({ text, icon }) {
     <button
       className="
         flex items-center gap-2
-        px-6 py-2
+        px-6! py-1!
         rounded-[15px]
 
         border border-[#CF9752]
