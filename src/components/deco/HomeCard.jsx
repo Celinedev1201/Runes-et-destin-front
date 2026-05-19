@@ -23,7 +23,7 @@ export default function HomeCarde({
       </h3>
 
       {/* DESCRIPTION */}
-      <p className="font-serif text-sm italic leading-5 text-white">
+      <p className=" italic text-white">
         {description}
       </p>
 

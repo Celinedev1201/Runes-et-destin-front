@@ -6,31 +6,31 @@ export default function HomeCards() {
       <HomeCard
         icon="☼"
         title="Tirage Gratuit"
-        text="Obtenez 3 runes et leur interprétation immédiate"
+        description="Obtenez 3 runes et leur interprétation immédiate"
       />
 
       <HomeCard
         icon="ᚱ"
         title="Tirages Premium"
-        text="Tirages 5 & 13 runes approfondis"
+        description="Tirages 5 & 13 runes approfondis"
       />
 
       <HomeCard
         icon="☽"
         title="Thème Runique"
-        text="Un tirage personnalisé selon votre situation"
+        description="Un tirage personnalisé selon votre situation"
       />
 
       <HomeCard
         icon="✦"
-        title="Répertoire"
-        text="Explorez la signification des 24 runes celtes"
+        title="Répertoire des Runes"
+        description="Explorez la signification des 24 runes celtes"
       />
 
       <HomeCard
         icon="☷"
         title="Rituels & PDF"
-        text="Rituels, protections et guides magiques"
+        description="Rituels, protections et guides magiques"
       />
     </div>
   );
