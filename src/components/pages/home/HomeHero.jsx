@@ -1,43 +1,30 @@
-import HomeCards from "./HomeCards";
 import ButtonGold from "../../buttons/ButtonGold";
 import ButtonBlue from "../../buttons/ButtonBlue";
-import HomeCard from "../../deco/HomeCard";
+import CardDrawDaily from "../../deco/CardDrawDaily";
 
 export default function HomeHero() {
   return (
-    <>
-      {/* TEXTE HERO */}
-      <div className="absolute inset-0 z-10 flex items-start pt-28! lg:pt-30!">
-        <div className="w-full max-w-7xl mx-auto px-6! lg:px-10!">
-          <div className="max-w-xl">
-            <h1 className="font-serif text-white text-4xl md:text-5xl lg:text-6xl leading-tight uppercase">
-              Découvrez <br />
-              les messages <br />
-              <span className="italic text-[#EFBB6F]">du destin</span>
-            </h1>
+    <div className="flex w-full items-start justify-between gap-10">
+      <div className="max-w-xl">
+        <h1 className="font-serif text-white text-4xl md:text-5xl lg:text-6xl leading-tight uppercase">
+          Découvrez <br />
+          les messages <br />
+          <span className="italic text-[#EFBB6F]">du destin</span>
+        </h1>
 
-            <p className="mt-4 text-white/85 max-w-md text-sm md:text-base">
-              Les runes murmurent ce que l’avenir cherche à vous révéler.
-            </p>
+        <p className="mt-4 text-white/85 max-w-md text-sm md:text-base">
+          Les runes murmurent ce que l’avenir cherche à vous révéler.
+        </p>
 
-            <div className="mt-6! flex flex-col sm:flex-row gap-4">
-              <ButtonGold text="Faire un tirage gratuit" />
-              <ButtonBlue text="Découvrir les runes" />
-            </div>
-          </div>
+        <div className="mt-6 flex flex-col sm:flex-row gap-4">
+          <ButtonGold text="Faire un tirage gratuit" />
+          <ButtonBlue text="Découvrir les runes" />
         </div>
       </div>
 
-      {/* TIRAGE DU JOUR */}
-      <div className="hidden lg:block absolute right-12! pt-28! lg:pt-30! z-20">
-        <HomeCard
-          icon="ᚱ"
-          title="Tirage du jour"
-          text="Écoutez, ressentez, laissez les runes vous guider…"
-        />
+      <div className="hidden lg:block">
+        <CardDrawDaily />
       </div>
-      <HomeCards />
-
-    </>
+    </div>
   );
 }

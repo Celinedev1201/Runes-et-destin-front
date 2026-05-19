@@ -1,6 +1,6 @@
 export default function CardDrawDaily() {
   return (
-    <article className="w-65 rounded-2xl border border-[#EFBB6F]/60 bg-[#070F24]/75 px-6 py-6 text-center text-white shadow-lg backdrop-blur-sm">
+    <article className="w-65 rounded-2xl border border-[#EFBB6F]/60 bg-[#070F24]/75 px-6! py-6! text-center text-white shadow-lg backdrop-blur-sm">
       
       {/* TITRE */}
       <h2 className="mb-6 font-serif text-lg uppercase tracking-wide text-[#F2C76F]">
