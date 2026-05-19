@@ -1,5 +1,4 @@
 import MenuNav from "./MenuNav";
-import LogoNav from "../deco/LogoText";
 import Separator from "../deco/Separator";
 import LogoText from "../deco/LogoText";
 import ButtonsNav from "./ButtonsNav";
