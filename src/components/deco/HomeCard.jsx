@@ -1,7 +1,9 @@
-export default function HomeCarde({
+
+
+export default function HomeCard({
   title,
   description,
-  icon, // peut être : string, JSX, image, svg
+  icon,
 }) {
   return (
     <article className="relative w-55 min-h-45 rounded-2xl border border-[#EFBB6F] bg-[#070F24]/75 px-5 py-6 text-center text-amber-50 shadow-lg backdrop-blur-sm">
@@ -18,7 +20,7 @@ export default function HomeCarde({
       </div>
 
       {/* TITLE */}
-      <h3 className="mb-3 font-serif text-lg uppercase tracking-wide text-white">
+      <h3 className="mb-3 text-[#EFBB6F]">
         {title}
       </h3>
 
