@@ -1,16 +1,62 @@
-# React + Vite
+# Runes et destin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site web dynamique dédié aux tirages runiques et à l’accompagnement spirituel.
 
-Currently, two official plugins are available:
+Le projet propose différents services autour des runes :
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Tirage gratuit de 3 runes
+- Tirages premium de 5 et 13 runes
+- Génération de thème runique personnalisé
+- Répertoire complet des runes et de leurs significations
+- Commande de rituels PDF
+- Génération automatique de PDF après consultation
+- Envoi automatique des consultations par email
+- Espace administrateur sécurisé
 
-## React Compiler
+##  Technologies utilisées
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js : v24.13.1
+- React - vite
+- React - router
+- Tailwind
 
-## Expanding the ESLint configuration
+## Pré-requis
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Avant de lancer le projet, assurez-vous d’avoir installé : Node.js
+
+```bash
+node -v
+npm -v
+```
+
+## Installation 
+
+Cloner le repository :
+```bash
+https://github.com/Celinedev1201/Runes-et-destin.git
+```
+
+Entrez dans le dossier du projet et installez les dépendances
+
+```bash
+npm install
+```
+Lancez le projet : 
+
+```bash
+npm run dev
+```
+
+Le projet sera accessible sur :
+
+```bash
+http://localhost:5173
+```
+
+
+
+## Licence
+
+Projet développé dans le cadre d’un projet de développement web.
+
+Usage personnel et pédagogique uniquement.
