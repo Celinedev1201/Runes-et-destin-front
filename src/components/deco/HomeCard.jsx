@@ -9,7 +9,7 @@ export default function HomeCarde({
       {/* ICON */}
       <div className="mb-5 flex justify-center">
         {typeof icon === "string" ? (
-          <img src={icon} alt="" className="w-10 h-10 object-contain" />
+          <img src={icon} alt="" className="w-24 h-24 object-contain" />
         ) : (
           <div className="text-4xl text-[#EFBB6F]">
             {icon}
