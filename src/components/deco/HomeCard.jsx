@@ -9,7 +9,7 @@ export default function HomeCard({
     <article className="relative w-55 min-h-45 rounded-2xl border border-[#EFBB6F] bg-[#070F24]/75 px-5 py-6 text-center text-amber-50 shadow-lg backdrop-blur-sm">
       
       {/* ICON */}
-      <div className="mb-5 flex justify-center">
+      <div className="mb-2 flex justify-center">
         {typeof icon === "string" ? (
           <img src={icon} alt="" className="w-24 h-24 object-contain" />
         ) : (
@@ -20,7 +20,7 @@ export default function HomeCard({
       </div>
 
       {/* TITLE */}
-      <h3 className="mb-3 text-[#EFBB6F]">
+      <h3 className="text-[#EFBB6F]">
         {title}
       </h3>
 

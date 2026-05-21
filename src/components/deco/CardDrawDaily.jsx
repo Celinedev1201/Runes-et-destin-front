@@ -3,7 +3,7 @@ export default function CardDrawDaily() {
     <article className="w-65 rounded-2xl border border-[#EFBB6F]/60 bg-[#070F24]/75 px-6! py-6! text-center text-white shadow-lg backdrop-blur-sm">
       
       {/* TITRE */}
-      <h2 className="mb-6 font-serif text-lg uppercase tracking-wide text-[#F2C76F]">
+      <h2 className="mb-2 uppercase text-[#F2C76F]">
         Tirage du jour
       </h2>
 
@@ -15,7 +15,7 @@ export default function CardDrawDaily() {
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EFBB6F]/15 text-3xl text-[#EFBB6F]">
             ᛟ
           </div>
-          <span className="text-[10px] uppercase text-white">
+          <span className="text-sm uppercase text-white">
             Passé
           </span>
         </div>
@@ -25,7 +25,7 @@ export default function CardDrawDaily() {
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EFBB6F]/15 text-3xl text-[#EFBB6F]">
             ᚱ
           </div>
-          <span className="text-[10px] uppercase text-white">
+          <span className="text-sm uppercase text-white">
             Présent
           </span>
         </div>
@@ -35,7 +35,7 @@ export default function CardDrawDaily() {
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EFBB6F]/15 text-3xl text-[#EFBB6F]">
             ᛋ
           </div>
-          <span className="text-[10px] uppercase text-white">
+          <span className="text-sm uppercase text-white">
             Futur
           </span>
         </div>
@@ -43,7 +43,7 @@ export default function CardDrawDaily() {
       </div>
 
       {/* TEXTE */}
-      <p className="font-serif text-base italic leading-6 text-amber-100">
+      <p className="text-[#EFBB6F] italic ">
         Écoutez, ressentez, laissez les runes vous guider
       </p>
 
