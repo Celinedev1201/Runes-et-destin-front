@@ -16,9 +16,9 @@ Le projet propose différents services autour des runes :
 ##  Technologies utilisées
 
 - Node.js : v24.13.1
-- React - vite
-- React - router
-- Tailwind
+- React - vite : 19.2.6
+- React - router : 7.15.1
+- Tailwind : 4.3.0
 
 ## Pré-requis
 
