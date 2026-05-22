@@ -4,7 +4,7 @@ import ButtonsNav from "./ButtonsNav";
 
 export default function NavMobile() {
   return (
-    <div className="relative w-full mx-auto bg-[#070F24] h-13 flex items-center justify-between px-4! lg:hidden">
+    <div className="relative w-full mx-auto bg-[#070F24] h-13 flex items-center justify-between px-4 lg:hidden">
       <LogoImg />
       <ButtonsNav />
 

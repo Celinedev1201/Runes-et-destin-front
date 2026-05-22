@@ -16,7 +16,7 @@ export default function ButtonBlue({ text, icon }) {
         transition-all duration-200
 
         hover:text-[#070F24] hover:bg-white hover:border-[#CF9752]
-        active:text-[#070F24] active:underline active:bg-white active:border-[#CF9752]
+        active:text-[#070F24] active:underline active:bg-whiteactive:border-[#CF9752]
       "
     >
       {icon && (

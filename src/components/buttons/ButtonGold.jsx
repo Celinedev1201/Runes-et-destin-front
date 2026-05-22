@@ -13,7 +13,7 @@ export default function ButtonGold({text, icon}) {
         transition-all duration-200
 
         hover:text-[#070F24] hover:bg-[linear-gradient(to_right,#FFFFFF,#F6F0E8)] hover:border-[#CF9752]
-        active:text-[#070F24] active:underline active:bg-white! active:border-[#CF9752]"
+        active:text-[#070F24] active:underline active:bg-[linear-gradient(to_right,#FFF4E4,#FBCC8D)] active:border-[#CF9752]"
     >
         {icon && (
         <span className="flex items-center text-[#070F24]">

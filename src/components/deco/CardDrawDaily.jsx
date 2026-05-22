@@ -1,6 +1,6 @@
 export default function CardDrawDaily() {
   return (
-    <article className="w-65 rounded-2xl border border-[#EFBB6F]/60 bg-[#070F24]/75 px-6! py-6! text-center text-white shadow-lg backdrop-blur-sm">
+    <article className="w-65 rounded-2xl border border-[#EFBB6F]/60 bg-[#070F24]/75 px-6 py-6 text-center text-white ">
       
       {/* TITRE */}
       <h2 className="mb-2 uppercase text-[#F2C76F]">
@@ -15,9 +15,9 @@ export default function CardDrawDaily() {
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EFBB6F]/15 text-3xl text-[#EFBB6F]">
             ᛟ
           </div>
-          <span className="text-sm uppercase text-white">
+          <p className="uppercase text-white">
             Passé
-          </span>
+          </p>
         </div>
 
         {/* PRÉSENT */}
@@ -25,9 +25,9 @@ export default function CardDrawDaily() {
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EFBB6F]/15 text-3xl text-[#EFBB6F]">
             ᚱ
           </div>
-          <span className="text-sm uppercase text-white">
+          <p className="uppercase text-white">
             Présent
-          </span>
+          </p>
         </div>
 
         {/* FUTUR */}
@@ -35,9 +35,9 @@ export default function CardDrawDaily() {
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EFBB6F]/15 text-3xl text-[#EFBB6F]">
             ᛋ
           </div>
-          <span className="text-sm uppercase text-white">
+          <p className="uppercase text-white">
             Futur
-          </span>
+          </p>
         </div>
 
       </div>

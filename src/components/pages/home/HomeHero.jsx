@@ -4,7 +4,7 @@ import CardDrawDaily from "../../deco/CardDrawDaily";
 
 export default function HomeHero() {
   return (
-    <div className="flex w-full items-start justify-between gap-10">
+    <div className="flex flex-col lg:flex-row w-full items-start justify-between gap-10 mb-3">
       <div className="max-w-xl">
         <h1 className="font-serif text-white text-4xl md:text-5xl lg:text-6xl leading-tight uppercase">
           Découvrez <br />
@@ -22,7 +22,7 @@ export default function HomeHero() {
         </div>
       </div>
 
-      <div className="hidden lg:block">
+      <div className="w-full lg:w-auto flex justify-center">
         <CardDrawDaily />
       </div>
     </div>
