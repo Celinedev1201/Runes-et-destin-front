@@ -14,7 +14,8 @@ export default function MenuNav() {
   };
 
   return (
-    <div className="text-white flex flex-col lg:flex-row items-start lg:items-center gap-3 lg:gap-6">
+    <div className=" text-white flex flex-col lg:flex-row items-center justify-center  lg:justify-start h-screen  lg:h-auto w-full gap-15 lg:gap-6
+">
       <Link to="/" className={linkClass("/")}><h6>Accueil</h6></Link>
       <h6>Tirage gratuit</h6>
       <h6>Tirages prémiums</h6>

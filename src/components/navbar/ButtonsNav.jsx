@@ -1,4 +1,4 @@
-export default function ButtonsNav() {
+export default function ButtonsNav({ openMenu, setOpenMenu }) {
     return (
         <>
                  {/* NAVIGATION Mobile Tablette */}
@@ -18,7 +18,8 @@ export default function ButtonsNav() {
             </svg>
           </button>
           {/* BURGER */}
-          <button className="flex h-9 w-9 items-center justify-center rounded-md border border-[#EFBB6F] text-[#EFBB6F] hover:border-white hover:text-white transition-colors active:border-[#CF9752] active:text-[#CF9752]">
+          <button  type="button"
+          onClick={() => setOpenMenu(!openMenu)} className="flex h-9 w-9 items-center justify-center rounded-md border border-[#EFBB6F] text-[#EFBB6F] hover:border-white hover:text-white transition-colors active:border-[#CF9752] active:text-[#CF9752]">
             <svg
               height="20"
               width="20"
