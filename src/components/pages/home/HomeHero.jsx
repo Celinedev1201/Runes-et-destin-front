@@ -1,11 +1,12 @@
 import ButtonGold from "../../buttons/ButtonGold";
 import ButtonBlue from "../../buttons/ButtonBlue";
 import CardDrawDaily from "../../deco/CardDrawDaily";
+import Separator from "../../deco/Separator";  
 
 export default function HomeHero() {
   return (
-    <div className="flex flex-col lg:flex-row w-full items-start justify-between gap-10 mb-3">
-      <div className="max-w-xl">
+    <div className="flex flex-col lg:flex-row w-full items-center justify-between gap-10 mb-3">
+      <div className="max-w-xl w-full flex items-center lg:items-start justify-center flex-col text-center lg:text-left">
         <h1 className="font-serif text-white text-4xl md:text-5xl lg:text-6xl leading-tight uppercase">
           Découvrez <br />
           les messages <br />
@@ -20,11 +21,17 @@ export default function HomeHero() {
           <ButtonGold text="Faire un tirage gratuit" />
           <ButtonBlue text="Découvrir les runes" />
         </div>
+        <div className = "w-full mt-6 lg:hidden ">
+          <Separator />
+        </div>
       </div>
 
       <div className="w-full lg:w-auto flex justify-center">
         <CardDrawDaily />
       </div>
+       <div className = "w-full mb-6 lg:hidden ">
+          <Separator />
+        </div>
     </div>
   );
 }
