@@ -1,10 +1,20 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router";
 import "./index.css";
+
+
 
 import PublicLayout from "./layouts/PublicLayout";
 import Home from "./pages/public/Home";
+import TirageGratuit from "./pages/membres/TirageGratuit";
+import TiragesPremium from "./pages/membres/TiragesPremium";
+import GlossaireDesRunes from "./pages/public/GlossaireDesRunes";
+import APropos from "./pages/public/APropos";
+import Inscription from "./pages/public/Inscription";
+import Connexion from "./pages/public/Connexion";
+
+const membre = false;
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -12,6 +22,12 @@ createRoot(document.getElementById("root")).render(
     <Routes>
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
+          <Route path="/tirage-gratuit" element={membre ? <TirageGratuit /> : <Navigate to="/inscription" />}/>
+          <Route path="/tirages-premium" element={membre ? <TiragesPremium /> : <Navigate to="/inscription" />}/>
+          <Route path="/glossaire-des-runes" element={<GlossaireDesRunes />} />
+          <Route path="/a-propos" element={<APropos />} />
+          <Route path="/inscription" element={<Inscription />} />
+          <Route path="/connexion" element={<Connexion />} />
         </Route>
       </Routes>
     </BrowserRouter>

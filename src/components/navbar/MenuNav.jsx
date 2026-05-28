@@ -17,12 +17,18 @@ export default function MenuNav() {
        <div
       className=" text-white flex flex-col lg:flex-row items-center justify-center lg:justify-center h-full lg:h-auto w-full lg:w-auto gap-15 lg:gap-6 ">
       <Link to="/" className={linkClass("/")}><h6>Accueil</h6></Link>
-      <h6>Tirage gratuit</h6>
-      <h6>Tirages prémiums</h6>
-      <h6>Thème runique</h6>
-      <h6>Runes</h6>
-      <h6>Rituels</h6>
-      <h6>A propos</h6>
+      <Link to="/tirage-gratuit" className={linkClass("/tirage-gratuit")}>
+        <h6>Tirage gratuit</h6>
+      </Link>
+      <Link to="/tirages-premium" className={linkClass("/tirages-premium")}>
+        <h6>Tirages prémiums</h6>
+      </Link>
+      <Link to="/glossaire-des-runes" className={linkClass("/glossaire-des-runes")}>
+        <h6>Glossaire des Runes</h6>
+      </Link>
+      <Link to="/a-propos" className={linkClass("/a-propos")}>
+        <h6>A propos</h6>
+      </Link>
     </div>
   );
 }
