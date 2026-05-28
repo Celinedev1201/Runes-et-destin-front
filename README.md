@@ -53,6 +53,71 @@ Le projet sera accessible sur :
 http://localhost:5173
 ```
 
+## MCD (Modèle conceptuel de données)
+
+```mermaid
+erDiagram
+    UTILISATEUR ||--o{ CONSULTATION : effectue
+    CONSULTATION ||--|{ TIRAGE : contient
+    TIRAGE ||--|{ TIRAGE_RUNE : reference
+    RUNE ||--o{ TIRAGE_RUNE : apparait_dans
+    CONSULTATION ||--o{ COMMANDE_RITUEL : genere
+    CONSULTATION ||--o{ ENVOI_EMAIL : envoie
+
+    UTILISATEUR {
+      int id_utilisateur PK
+      string email
+      string role
+      datetime created_at
+    }
+
+    CONSULTATION {
+      int id_consultation PK
+      int utilisateur_id FK
+      string type_consultation
+      datetime date_consultation
+      bool premium
+    }
+
+    TIRAGE {
+      int id_tirage PK
+      int consultation_id FK
+      int nombre_runes
+      string interpretation
+    }
+
+    RUNE {
+      int id_rune PK
+      string nom
+      string signification
+      string categorie
+    }
+
+    TIRAGE_RUNE {
+      int id_tirage_rune PK
+      int tirage_id FK
+      int rune_id FK
+      int position
+      string orientation
+    }
+
+    COMMANDE_RITUEL {
+      int id_commande PK
+      int consultation_id FK
+      string statut
+      string fichier_pdf
+      datetime created_at
+    }
+
+    ENVOI_EMAIL {
+      int id_envoi PK
+      int consultation_id FK
+      string destinataire
+      datetime date_envoi
+      string statut
+    }
+```
+
 
 
 ## Licence
