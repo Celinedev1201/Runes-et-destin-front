@@ -1,9 +1,14 @@
-    export default function ButtonsNavWeb () {
-        return (
+import { Link } from "react-router";
+
+const membre = false;
+
+export default function ButtonsNavWeb() {
+  return (
     <>
-    {/* NAVIGATION WEB */}
+      {/* NAVIGATION WEB */}
       <nav className="hidden lg:flex items-center gap-3">
-          {/* COMPTE */}
+        {/* COMPTE */}
+        <Link to={membre ? "/dashboard-membre" : "/connexion"}>
           <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F] hover:border-white hover:text-white transition-colors active:border-[#CF9752] active:text-[#CF9752]">
             <svg
               height="20"
@@ -17,7 +22,10 @@
               />
             </svg>
           </button>
-          {/* PANIER */}
+        </Link>
+
+        {/* PANIER */}
+        <Link to="/panier">
           <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F] hover:border-white hover:text-white transition-colors active:border-[#CF9752] active:text-[#CF9752]">
             <svg
               height="20"
@@ -31,7 +39,8 @@
               />
             </svg>
           </button>
-        </nav>
-        </>
-          );
+        </Link>
+      </nav>
+    </>
+  );
 }
