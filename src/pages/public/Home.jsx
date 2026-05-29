@@ -10,12 +10,15 @@ export default function Home() {
 
       <div className="absolute inset-0 bg-[#070F24]/35"></div>
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-between px-6 pt-28 pb-4 lg:px-0 lg:pt-30">
-        <HomeHero />
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-6 pt-28 pb-8 lg:px-0 lg:pt-30">
+          <HomeHero />
+          <HomeCards />
+        </div>
 
-        <HomeCards />
-
-        <HomeFooter />
+        <div className="w-full">
+          <HomeFooter />
+        </div>
       </div>
     </section>
   );

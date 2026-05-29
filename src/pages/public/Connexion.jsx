@@ -1,8 +1,10 @@
+import HomeFooter from "../../components/pages/home/HomeFooter";
 import ButtonGold from "../../components/buttons/ButtonGold";
 import ButtonBlue from "../../components/buttons/ButtonBlue";
 
 export default function Connexion() {
   return (
+    <>
     <main className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0 block">
         <img
@@ -60,8 +62,13 @@ export default function Connexion() {
          </div>
 
         </form>
-        </div>      
+        </div> 
+ 
         </section>
+              <div className="absolute bottom-0 left-0 z-20 w-full">
+        <HomeFooter />
+      </div>
     </main>
+      </>
   );
 }
