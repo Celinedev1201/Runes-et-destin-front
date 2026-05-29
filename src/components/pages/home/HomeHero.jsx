@@ -1,3 +1,7 @@
+import { Link} from "react-router";
+
+const membre = false;
+
 import ButtonGold from "../../buttons/ButtonGold";
 import ButtonBlue from "../../buttons/ButtonBlue";
 import CardDrawDaily from "../../deco/CardDrawDaily";
@@ -18,8 +22,13 @@ export default function HomeHero() {
         </p>
 
         <div className="mt-6 flex flex-col sm:flex-row gap-4">
-          <ButtonGold text="Faire un tirage gratuit" />
-          <ButtonBlue text="Découvrir les runes" />
+          <Link to={membre ? "/tirage-gratuit" : "/connexion"}>
+            <ButtonGold text="Faire un tirage gratuit" />
+          </Link>
+
+          <Link to="/glossaire-des-runes" >
+            <ButtonBlue text="Découvrir les runes" />
+          </Link>
         </div>
         <div className = "w-full mt-6 lg:hidden ">
           <Separator />
