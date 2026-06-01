@@ -13,6 +13,7 @@ import Inscription from "./pages/public/Inscription";
 import Connexion from "./pages/public/Connexion";
 import Panier from "./pages/public/Panier";
 import DashboardMembre from "./pages/membres/DashboardMembre";
+import TestApi from "./pages/public/TestApi";
 
 const membre = false;
 
@@ -22,6 +23,7 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
+          <Route path="/test-api" element={<TestApi />} />
           <Route
             path="/tirage-gratuit"
             element={
