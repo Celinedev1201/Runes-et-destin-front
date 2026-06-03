@@ -1,7 +1,11 @@
 import { useState } from "react";
-import { loginUser } from "../services/AuthService";
+import { useNavigate } from "react-router";
+
+import { loginUser, saveUser } from "../services/AuthService";
 
 export default function useLogin() {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -22,7 +26,19 @@ export default function useLogin() {
     }
 
     setMessage(data.message);
-    console.log("Utilisateur connecté :", data.user);
+    saveUser(data.user);
+
+    if (data.user.role === "admin") {
+      navigate("/dashboard-admin");
+      return;
+    }
+
+    if (data.user.role === "member") {
+      navigate("/dashboard-membre");
+      return;
+    }
+
+    setError("Rôle inconnu");
   }
 
   return {

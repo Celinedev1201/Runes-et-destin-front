@@ -1,21 +1,24 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router";
+import { BrowserRouter, Route, Routes } from "react-router";
 import "./index.css";
 
 import PublicLayout from "./layouts/PublicLayout";
+import ProtectedRoute from "./components/routes/ProtectedRoute";
+
 import Home from "./pages/public/Home";
-import TirageGratuit from "./pages/membres/TirageGratuit";
-import TiragesPremium from "./pages/membres/TiragesPremium";
+import TestApi from "./pages/public/TestApi";
 import GlossaireDesRunes from "./pages/public/GlossaireDesRunes";
 import APropos from "./pages/public/APropos";
 import Inscription from "./pages/public/Inscription";
 import Connexion from "./pages/public/Connexion";
 import Panier from "./pages/public/Panier";
-import DashboardMembre from "./pages/membres/DashboardMembre";
-import TestApi from "./pages/public/TestApi";
 
-const membre = false;
+import TirageGratuit from "./pages/membres/TirageGratuit";
+import TiragesPremium from "./pages/membres/TiragesPremium";
+import DashboardMembre from "./pages/membres/DashboardMembre";
+
+import DashboardAdmin from "./pages/admin/DashboardAdmin";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -24,29 +27,48 @@ createRoot(document.getElementById("root")).render(
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Home />} />
           <Route path="/test-api" element={<TestApi />} />
-          <Route
-            path="/tirage-gratuit"
-            element={
-              membre ? <TirageGratuit /> : <Navigate to="/inscription" />
-            }
-          />
-          <Route
-            path="/tirages-premium"
-            element={
-              membre ? <TiragesPremium /> : <Navigate to="/inscription" />
-            }
-          />
+
           <Route path="/glossaire-des-runes" element={<GlossaireDesRunes />} />
           <Route path="/a-propos" element={<APropos />} />
           <Route path="/inscription" element={<Inscription />} />
           <Route path="/connexion" element={<Connexion />} />
+          <Route path="/panier" element={<Panier />} />
+
+          <Route
+            path="/tirage-gratuit"
+            element={
+              <ProtectedRoute>
+                <TirageGratuit />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/tirages-premium"
+            element={
+              <ProtectedRoute>
+                <TiragesPremium />
+              </ProtectedRoute>
+            }
+          />
+
           <Route
             path="/dashboard-membre"
             element={
-              membre ? <DashboardMembre /> : <Navigate to="/connexion" />
+              <ProtectedRoute role="member">
+                <DashboardMembre />
+              </ProtectedRoute>
             }
           />
-          <Route path="/panier" element={<Panier />} />
+
+          <Route
+            path="/dashboard-admin"
+            element={
+              <ProtectedRoute role="admin">
+                <DashboardAdmin />
+              </ProtectedRoute>
+            }
+          />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -18,3 +18,20 @@ export async function loginUser(email, password) {
     };
   }
 }
+
+export function saveUser(user) {
+  localStorage.setItem("user", JSON.stringify(user));
+}
+
+export function getUser() {
+  const user = localStorage.getItem("user");
+  return user ? JSON.parse(user) : null;
+}
+
+export function isLogged() {
+  return getUser() !== null;
+}
+
+export function logout() {
+  localStorage.removeItem("user");
+}
