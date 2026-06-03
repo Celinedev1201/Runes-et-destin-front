@@ -1,11 +1,11 @@
-import { Link} from "react-router";
+import { Link } from "react-router";
 
 const membre = false;
 
 import ButtonGold from "../../buttons/ButtonGold";
 import ButtonBlue from "../../buttons/ButtonBlue";
 import CardDrawDaily from "../../deco/CardDrawDaily";
-import Separator from "../../deco/Separator";  
+import Separator from "../../deco/Separator";
 
 export default function HomeHero() {
   return (
@@ -26,11 +26,11 @@ export default function HomeHero() {
             <ButtonGold text="Faire un tirage gratuit" />
           </Link>
 
-          <Link to="/glossaire-des-runes" >
+          <Link to="/glossaire-des-runes">
             <ButtonBlue text="Découvrir les runes" />
           </Link>
         </div>
-        <div className = "w-full mt-6 lg:hidden ">
+        <div className="w-full mt-6 lg:hidden ">
           <Separator />
         </div>
       </div>
@@ -38,9 +38,9 @@ export default function HomeHero() {
       <div className="w-full lg:w-auto flex justify-center">
         <CardDrawDaily />
       </div>
-       <div className = "w-full mb-6 lg:hidden ">
-          <Separator />
-        </div>
+      <div className="w-full mb-6 lg:hidden ">
+        <Separator />
+      </div>
     </div>
   );
 }

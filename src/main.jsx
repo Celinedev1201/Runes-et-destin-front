@@ -6,7 +6,7 @@ import "./index.css";
 import PublicLayout from "./layouts/PublicLayout";
 import ProtectedRoute from "./components/routes/ProtectedRoute";
 
-import Home from "./pages/public/Home";
+import Accueil from "./pages/public/Accueil";
 import TestApi from "./pages/public/TestApi";
 import GlossaireDesRunes from "./pages/public/GlossaireDesRunes";
 import APropos from "./pages/public/APropos";
@@ -25,7 +25,7 @@ createRoot(document.getElementById("root")).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<PublicLayout />}>
-          <Route index element={<Home />} />
+          <Route index element={<Accueil />} />
           <Route path="/test-api" element={<TestApi />} />
 
           <Route path="/glossaire-des-runes" element={<GlossaireDesRunes />} />

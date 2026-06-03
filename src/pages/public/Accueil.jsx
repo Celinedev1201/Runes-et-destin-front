@@ -3,7 +3,7 @@ import HomeHero from "../../components/pages/home/HomeHero";
 import HomeCards from "../../components/pages/home/HomeCards";
 import HomeFooter from "../../components/pages/home/HomeFooter";
 
-export default function Home() {
+export default function Accueil() {
   return (
     <section className="relative w-full min-h-screen overflow-hidden bg-[#070F24]">
       <HomeVideo />

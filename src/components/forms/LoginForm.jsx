@@ -1,7 +1,10 @@
-import ButtonGold from "../../components/buttons/ButtonGold";
-import ButtonBlue from "../../components/buttons/ButtonBlue";
+import { useNavigate } from "react-router";
+import ButtonGold from "../buttons/ButtonGold";
+import ButtonBlue from "../buttons/ButtonBlue";
 
 export default function LoginForm({ login }) {
+  const navigate = useNavigate();
+
   return (
     <form
       onSubmit={login.handleSubmit}
@@ -56,8 +59,11 @@ export default function LoginForm({ login }) {
       </div>
 
       <div className="mt-6 flex flex-col items-center justify-center gap-4 pb-3 sm:flex-row">
-        <ButtonGold text="Me connecter" />
-        <ButtonBlue text="Créer un compte" />
+        <ButtonGold type="submit" text="Me connecter" />
+        <ButtonBlue
+          text="Créer un compte"
+          onClick={() => navigate("/inscription")}
+        />
       </div>
     </form>
   );
