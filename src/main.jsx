@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import "./index.css";
 
 import PublicLayout from "./layouts/PublicLayout";
+import GuestRoute from "./components/routes/GuestRoute";
 import ProtectedRoute from "./components/routes/ProtectedRoute";
 
 import Accueil from "./pages/public/Accueil";
@@ -30,12 +31,22 @@ createRoot(document.getElementById("root")).render(
 
           <Route path="/glossaire-des-runes" element={<GlossaireDesRunes />} />
           <Route path="/a-propos" element={<APropos />} />
-          <Route path="/inscription" element={<Inscription />} />
-          <Route path="/connexion" element={<Connexion />} />
+          <Route path="/inscription" element={
+    <GuestRoute>
+      <Inscription />
+    </GuestRoute>
+  }
+/>
+
+<Route path="/connexion" element={
+    <GuestRoute>
+      <Connexion />
+    </GuestRoute>
+  }
+/>
           <Route path="/panier" element={<Panier />} />
 
-          <Route
-            path="/tirage-gratuit"
+          <Route path="/tirage-gratuit"
             element={
               <ProtectedRoute>
                 <TirageGratuit />
@@ -44,8 +55,7 @@ createRoot(document.getElementById("root")).render(
           />
 
           <Route
-            path="/tirages-premium"
-            element={
+            path="/tirages-premium" element={
               <ProtectedRoute>
                 <TiragesPremium />
               </ProtectedRoute>
@@ -53,8 +63,7 @@ createRoot(document.getElementById("root")).render(
           />
 
           <Route
-            path="/dashboard-membre"
-            element={
+            path="/dashboard-membre" element={
               <ProtectedRoute role="member">
                 <DashboardMembre />
               </ProtectedRoute>
@@ -62,8 +71,7 @@ createRoot(document.getElementById("root")).render(
           />
 
           <Route
-            path="/dashboard-admin"
-            element={
+            path="/dashboard-admin" element={
               <ProtectedRoute role="admin">
                 <DashboardAdmin />
               </ProtectedRoute>

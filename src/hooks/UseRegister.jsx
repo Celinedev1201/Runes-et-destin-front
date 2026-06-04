@@ -14,24 +14,56 @@ export default function useRegister() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
 
     setMessage("");
     setError("");
 
-    if (!firstname.trim()) {
+    const cleanFirstname = firstname.trim();
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!cleanFirstname) {
       setError("Le prénom est obligatoire.");
       return;
     }
 
-    if (!email.trim()) {
+    if (cleanFirstname.length < 2) {
+      setError("Le prénom doit contenir au moins 2 caractères.");
+      return;
+    }
+
+    if (!cleanEmail) {
       setError("L'email est obligatoire.");
       return;
     }
 
-    if (!password.trim()) {
+    if (!isValidEmail(cleanEmail)) {
+      setError("L'email n'est pas valide.");
+      return;
+    }
+
+    if (!password) {
       setError("Le mot de passe est obligatoire.");
+      return;
+    }
+
+    if (password.length < 8) {
+      setError("Le mot de passe doit contenir au moins 8 caractères.");
+      return;
+    }
+
+    if (password.length > 100) {
+      setError("Le mot de passe est trop long.");
+      return;
+    }
+
+    if (!confirmPassword) {
+      setError("La confirmation du mot de passe est obligatoire.");
       return;
     }
 
@@ -40,17 +72,22 @@ export default function useRegister() {
       return;
     }
 
-    const data = await registerUser(firstname, email, password);
+    const data = await registerUser(cleanFirstname, cleanEmail, password);
 
     if (!data.success) {
-      setError(data.message);
+      setError(data.message || "Erreur lors de la création du compte.");
       return;
     }
 
     setMessage(
       data.message ||
-        "Votre compte a été créé avec succès. Redirection vers la connexion...",
+        "Votre compte a été créé avec succès. Redirection vers la connexion..."
     );
+
+    setFirstname("");
+    setEmail("");
+    setPassword("");
+    setConfirmPassword("");
 
     setTimeout(() => {
       navigate("/connexion", { replace: true });

@@ -7,25 +7,40 @@ export async function loginUser(email, password) {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({
+        email,
+        password,
+      }),
     });
 
-    return await response.json();
+    const data = await response.json();
+
+    return data;
   } catch {
     return {
       success: false,
-      message: "Impossible de joindre l'API",
+      message: "Impossible de joindre l'API.",
     };
   }
 }
 
 export function saveUser(user) {
-  localStorage.setItem("user", JSON.stringify(user));
+  localStorage.setItem(
+    "user",
+    JSON.stringify(user)
+  );
 }
 
 export function getUser() {
-  const user = localStorage.getItem("user");
-  return user ? JSON.parse(user) : null;
+  try {
+    const user = localStorage.getItem("user");
+
+    return user
+      ? JSON.parse(user)
+      : null;
+  } catch {
+    return null;
+  }
 }
 
 export function isLogged() {

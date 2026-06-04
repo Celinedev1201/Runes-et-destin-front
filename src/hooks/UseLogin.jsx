@@ -12,33 +12,64 @@ export default function useLogin() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
 
     setMessage("");
     setError("");
 
-    const data = await loginUser(email, password);
+    const cleanEmail = email.trim().toLowerCase();
 
-    if (!data.success) {
-      setError(data.message);
+    if (!cleanEmail) {
+      setError("L'email est obligatoire.");
       return;
     }
 
-    setMessage(data.message);
+    if (!isValidEmail(cleanEmail)) {
+      setError("L'email n'est pas valide.");
+      return;
+    }
+
+    if (!password) {
+      setError("Le mot de passe est obligatoire.");
+      return;
+    }
+
+    if (password.length < 8) {
+      setError("Le mot de passe doit contenir au moins 8 caractères.");
+      return;
+    }
+
+    const data = await loginUser(cleanEmail, password);
+
+    if (!data.success) {
+      setError(data.message || "Identifiants incorrects.");
+      return;
+    }
+
+    if (!data.user || !data.user.role) {
+      setError("Données utilisateur invalides.");
+      return;
+    }
+
+    setMessage(data.message || "Connexion réussie.");
     saveUser(data.user);
 
     if (data.user.role === "admin") {
-      navigate("/dashboard-admin");
+      navigate("/dashboard-admin", { replace: true });
       return;
     }
 
     if (data.user.role === "member") {
-      navigate("/dashboard-membre");
+      navigate("/dashboard-membre", { replace: true });
       return;
     }
 
-    setError("Rôle inconnu");
+    setError("Rôle inconnu.");
   }
 
   return {
