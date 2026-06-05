@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
-import { loginUser, saveUser } from "../services/AuthService";
+import { loginUser, saveAuth } from "../services/AuthService";
 
 export default function useLogin() {
   const navigate = useNavigate();
@@ -51,13 +51,13 @@ export default function useLogin() {
       return;
     }
 
-    if (!data.user || !data.user.role) {
-      setError("Données utilisateur invalides.");
+    if (!data.user || !data.user.role || !data.token) {
+      setError("Données de connexion invalides.");
       return;
     }
 
     setMessage(data.message || "Connexion réussie.");
-    saveUser(data.user);
+    saveAuth(data.user, data.token);
 
     if (data.user.role === "admin") {
       navigate("/dashboard-admin", { replace: true });
