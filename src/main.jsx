@@ -21,7 +21,9 @@ import DashboardMembre from "./pages/membres/DashboardMembre";
 
 import TestProtected from "./pages/public/TestProtected";
 
+import AdminLayout from "./layouts/AdminLayout";
 import DashboardAdmin from "./pages/admin/DashboardAdmin";
+import UsersAdmin from "./pages/admin/UsersAdmin";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -31,9 +33,9 @@ createRoot(document.getElementById("root")).render(
           <Route index element={<Accueil />} />
           <Route path="/test-api" element={<TestApi />} />
           <Route path="/test-protected" element={<TestProtected />} />
-
           <Route path="/glossaire-des-runes" element={<GlossaireDesRunes />} />
           <Route path="/a-propos" element={<APropos />} />
+
           <Route
             path="/inscription"
             element={
@@ -81,13 +83,16 @@ createRoot(document.getElementById("root")).render(
           />
 
           <Route
-            path="/dashboard-admin"
+            path="/admin"
             element={
               <ProtectedRoute role="admin">
-                <DashboardAdmin />
+                <AdminLayout />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<DashboardAdmin />} />
+            <Route path="users" element={<UsersAdmin />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

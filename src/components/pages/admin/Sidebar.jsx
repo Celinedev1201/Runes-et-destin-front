@@ -12,10 +12,10 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="sticky top-0 hidden h-100vh w-72 shrink-0 overflow-hidden border-r border-[#EFBB6F]/20 bg-[#050B18] px-5 py-6 lg:flex lg:flex-col">
+    <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-r border-[#EFBB6F]/20 bg-[#050B18] px-5 py-6 lg:flex lg:flex-col">
       <div className="flex-1">
         <div className="mb-10">
-          <h3 className="uppercase text-[#EFBB6F]">dashboard</h3>
+          <h3 className="uppercase text-[#EFBB6F]">Dashboard</h3>
 
           <p className="mt-2 text-xs uppercase tracking-[0.25em] text-white/50">
             Administration
@@ -23,12 +23,17 @@ export default function Sidebar() {
         </div>
 
         <nav className="flex flex-col gap-2">
-          <SidebarButton to="/dashboard-admin" icon="▦">
+          <SidebarButton to="/admin" icon="▦">
             Dashboard
+          </SidebarButton>
+
+          <SidebarButton to="/admin/users" icon="👥">
+            Utilisateurs
           </SidebarButton>
         </nav>
       </div>
-        <ButtoGold onClick={handleLogout} text="Déconnexion" />
+
+      <ButtoGold onClick={handleLogout} text="Déconnexion" />
     </aside>
   );
 }

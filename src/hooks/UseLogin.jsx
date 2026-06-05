@@ -60,7 +60,7 @@ export default function useLogin() {
     saveAuth(data.user, data.token);
 
     if (data.user.role === "admin") {
-      navigate("/dashboard-admin", { replace: true });
+      navigate("/admin", { replace: true });
       return;
     }
 

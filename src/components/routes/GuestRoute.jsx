@@ -5,7 +5,7 @@ export default function GuestRoute({ children }) {
   const user = getUser();
 
   if (isLogged() && user?.role === "admin") {
-    return <Navigate to="/dashboard-admin" replace />;
+    return <Navigate to="/admin" replace />;
   }
 
   if (isLogged() && user?.role === "member") {

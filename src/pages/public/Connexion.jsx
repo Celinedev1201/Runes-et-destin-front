@@ -11,11 +11,11 @@ export default function Connexion() {
   const user = getUser();
 
   if (user?.role === "admin") {
-    return <Navigate to="/dashboard-admin" />;
+    return <Navigate to="/admin" replace />;
   }
 
   if (user?.role === "member") {
-    return <Navigate to="/dashboard-membre" />;
+    return <Navigate to="/dashboard-membre" replace />;
   }
 
   return (
@@ -23,7 +23,7 @@ export default function Connexion() {
       <div className="absolute inset-0 block">
         <img
           src="../../../src/assets/images/fond_connexion.png"
-          alt="Hero"
+          alt="Connexion"
           className="h-full w-full object-cover object-top"
         />
       </div>

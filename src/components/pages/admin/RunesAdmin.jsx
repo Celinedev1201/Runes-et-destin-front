@@ -1,9 +1,16 @@
 export default function RunesAdmin() {
   return (
-    <div className="max-w-xl w-full">
-      <h1 className="font-serif text-white text-4xl md:text-5xl lg:text-6xl leading-tight uppercase">
-        Runes Admin
-      </h1>
-    </div>
+    <section className="rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-6 shadow-xl">
+      <h2 className="font-serif text-2xl text-[#EFBB6F]">Gestion des runes</h2>
+
+      <p className="mt-3 text-sm leading-6 text-white/60">
+        Ajoutez, modifiez ou supprimez les runes utilisées dans les tirages et
+        le glossaire.
+      </p>
+
+      <button className="mt-6 rounded-lg border border-[#EFBB6F] px-5 py-2 text-sm text-[#EFBB6F] hover:bg-[#EFBB6F] hover:text-[#070F24]">
+        Gérer les runes
+      </button>
+    </section>
   );
 }
