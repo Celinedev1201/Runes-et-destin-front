@@ -19,6 +19,8 @@ import TirageGratuit from "./pages/membres/TirageGratuit";
 import TiragesPremium from "./pages/membres/TiragesPremium";
 import DashboardMembre from "./pages/membres/DashboardMembre";
 
+import TestProtected from "./pages/public/TestProtected";
+
 import DashboardAdmin from "./pages/admin/DashboardAdmin";
 
 createRoot(document.getElementById("root")).render(
@@ -28,25 +30,31 @@ createRoot(document.getElementById("root")).render(
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Accueil />} />
           <Route path="/test-api" element={<TestApi />} />
+          <Route path="/test-protected" element={<TestProtected />} />
 
           <Route path="/glossaire-des-runes" element={<GlossaireDesRunes />} />
           <Route path="/a-propos" element={<APropos />} />
-          <Route path="/inscription" element={
-    <GuestRoute>
-      <Inscription />
-    </GuestRoute>
-  }
-/>
+          <Route
+            path="/inscription"
+            element={
+              <GuestRoute>
+                <Inscription />
+              </GuestRoute>
+            }
+          />
 
-<Route path="/connexion" element={
-    <GuestRoute>
-      <Connexion />
-    </GuestRoute>
-  }
-/>
+          <Route
+            path="/connexion"
+            element={
+              <GuestRoute>
+                <Connexion />
+              </GuestRoute>
+            }
+          />
           <Route path="/panier" element={<Panier />} />
 
-          <Route path="/tirage-gratuit"
+          <Route
+            path="/tirage-gratuit"
             element={
               <ProtectedRoute>
                 <TirageGratuit />
@@ -55,7 +63,8 @@ createRoot(document.getElementById("root")).render(
           />
 
           <Route
-            path="/tirages-premium" element={
+            path="/tirages-premium"
+            element={
               <ProtectedRoute>
                 <TiragesPremium />
               </ProtectedRoute>
@@ -63,7 +72,8 @@ createRoot(document.getElementById("root")).render(
           />
 
           <Route
-            path="/dashboard-membre" element={
+            path="/dashboard-membre"
+            element={
               <ProtectedRoute role="member">
                 <DashboardMembre />
               </ProtectedRoute>
@@ -71,7 +81,8 @@ createRoot(document.getElementById("root")).render(
           />
 
           <Route
-            path="/dashboard-admin" element={
+            path="/dashboard-admin"
+            element={
               <ProtectedRoute role="admin">
                 <DashboardAdmin />
               </ProtectedRoute>

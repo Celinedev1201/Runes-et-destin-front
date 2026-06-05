@@ -22,16 +22,64 @@ export async function loginUser(email, password) {
   }
 }
 
+export async function authFetch(endpoint, options = {}) {
+  const token = getToken();
+
+  if (!token) {
+    logout();
+
+    return {
+      success: false,
+      message: "Token absent.",
+      status: 401,
+      redirect: "/connexion",
+    };
+  }
+
+  try {
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+        ...(options.headers || {}),
+      },
+    });
+
+    const data = await response.json();
+
+    if (response.status === 401) {
+      logout();
+
+      return {
+        ...data,
+        success: false,
+        status: 401,
+        redirect: "/connexion",
+      };
+    }
+
+    return {
+      ...data,
+      status: response.status,
+    };
+  } catch {
+    return {
+      success: false,
+      message: "Impossible de joindre l'API.",
+      status: 500,
+    };
+  }
+}
+
 export function saveAuth(user, token) {
   localStorage.setItem("user", JSON.stringify(user));
-
   localStorage.setItem("token", token);
 }
 
 export function getUser() {
   try {
     const user = localStorage.getItem("user");
-
     return user ? JSON.parse(user) : null;
   } catch {
     return null;
