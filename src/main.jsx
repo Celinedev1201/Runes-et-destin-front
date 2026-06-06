@@ -24,6 +24,7 @@ import TestProtected from "./pages/public/TestProtected";
 import AdminLayout from "./layouts/AdminLayout";
 import DashboardAdmin from "./pages/admin/DashboardAdmin";
 import UsersAdmin from "./pages/admin/UsersAdmin";
+import RunesManagement from "./pages/admin/RunesManagement";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -91,7 +92,8 @@ createRoot(document.getElementById("root")).render(
             }
           >
             <Route index element={<DashboardAdmin />} />
-            <Route path="users" element={<UsersAdmin />} />
+            <Route path="/admin/users" element={<UsersAdmin />} />
+            <Route path="/admin/runes" element={<RunesManagement />} />
           </Route>
         </Route>
       </Routes>

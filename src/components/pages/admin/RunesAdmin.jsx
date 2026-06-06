@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 export default function RunesAdmin() {
   return (
     <section className="rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-6 shadow-xl">
@@ -8,9 +10,12 @@ export default function RunesAdmin() {
         le glossaire.
       </p>
 
-      <button className="mt-6 rounded-lg border border-[#EFBB6F] px-5 py-2 text-sm text-[#EFBB6F] hover:bg-[#EFBB6F] hover:text-[#070F24]">
+      <Link
+        to="/admin/runes"
+        className="mt-6 inline-block rounded-lg border border-[#EFBB6F] px-5 py-2 text-sm text-[#EFBB6F] hover:bg-[#EFBB6F] hover:text-[#070F24]"
+      >
         Gérer les runes
-      </button>
+      </Link>
     </section>
   );
 }
