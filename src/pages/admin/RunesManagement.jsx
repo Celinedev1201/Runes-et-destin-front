@@ -1,4 +1,4 @@
-import RuneForm from "../../components/pages/admin/RuneForm";
+import RuneForm from "../../components/forms/RuneForm";
 
 export default function RunesManagement() {
   return (

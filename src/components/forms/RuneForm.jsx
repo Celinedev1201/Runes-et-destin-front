@@ -1,12 +1,21 @@
 import { useState } from "react";
-import RuneInfos from "./RuneInfos";
-import RuneInterpretations from "./RuneInterpretations";
-import RunePreview from "./RunePreview";
+import RuneInfos from "../pages/admin/RuneInfos";
+import RuneInterpretations from "../pages/admin/RuneInterpretations";
+import RunePreview from "../pages/admin/RunePreview";
+import { createRune } from "../../services/RuneService";
 
-const categories = ["amour", "travail", "finances", "sante", "spiritualite"];
+const categories = [
+  "generale",
+  "amour",
+  "travail",
+  "finances",
+  "sante",
+  "spiritualite",
+];
 
 export default function RuneForm() {
   const [page, setPage] = useState(1);
+  const [message, setMessage] = useState("");
 
   const [rune, setRune] = useState({
     nom: "",
@@ -19,15 +28,32 @@ export default function RuneForm() {
 
   const [interpretations, setInterpretations] = useState({});
 
+  const totalPages = categories.length + 2;
   const currentCategory = categories[page - 2];
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setMessage("");
 
-    console.log({
+    const dataToSend = {
       rune,
       interpretations,
-    });
+    };
+
+    try {
+      const response = await createRune(dataToSend);
+
+      if (!response.success) {
+        setMessage(response.message);
+        return;
+      }
+
+      setMessage("Rune enregistrée avec succès.");
+      console.log(response);
+    } catch (error) {
+      console.error(error);
+      setMessage("Erreur lors de l'enregistrement.");
+    }
   };
 
   return (
@@ -35,11 +61,19 @@ export default function RuneForm() {
       onSubmit={handleSubmit}
       className="rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-6 shadow-xl"
     >
-      <p className="mb-6 text-sm text-white/50">Étape {page} / 7</p>
+      <p className="mb-6 text-sm text-white/50">
+        Étape {page} / {totalPages}
+      </p>
+
+      {message && (
+        <p className="mb-6 rounded-lg border border-[#EFBB6F]/30 bg-[#0B1633] px-4 py-3 text-sm text-[#EFBB6F]">
+          {message}
+        </p>
+      )}
 
       {page === 1 && <RuneInfos rune={rune} setRune={setRune} />}
 
-      {page >= 2 && page <= 6 && (
+      {page > 1 && page < totalPages && (
         <RuneInterpretations
           etat={rune.etat}
           category={currentCategory}
@@ -48,7 +82,7 @@ export default function RuneForm() {
         />
       )}
 
-      {page === 7 && (
+      {page === totalPages && (
         <RunePreview rune={rune} interpretations={interpretations} />
       )}
 
@@ -65,7 +99,7 @@ export default function RuneForm() {
           <div />
         )}
 
-        {page < 7 ? (
+        {page < totalPages ? (
           <button
             type="button"
             onClick={() => setPage(page + 1)}
