@@ -1,22 +1,10 @@
-import { Navigate } from "react-router";
-
 import HomeFooter from "../../components/pages/home/HomeFooter";
 import LoginForm from "../../components/forms/LoginForm";
 
 import useLogin from "../../hooks/UseLogin";
-import { getUser } from "../../services/AuthService";
 
 export default function Connexion() {
   const login = useLogin();
-  const user = getUser();
-
-  if (user?.role === "admin") {
-    return <Navigate to="/admin" replace />;
-  }
-
-  if (user?.role === "member") {
-    return <Navigate to="/dashboard-membre" replace />;
-  }
 
   return (
     <main className="relative min-h-screen overflow-hidden">
