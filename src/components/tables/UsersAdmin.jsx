@@ -4,6 +4,7 @@ import {
   updateUserRole,
   deleteUser,
 } from "../../services/UserService";
+import AdminButtonBlue from "../buttons/AdminButtonBlue";
 
 export default function UsersAdmin() {
   const [users, setUsers] = useState([]);
@@ -22,6 +23,9 @@ export default function UsersAdmin() {
   }
 
   async function handleRoleChange(id, role) {
+    setMessage("");
+    setError("");
+
     const data = await updateUserRole(id, role);
 
     if (!data.success) {
@@ -34,11 +38,14 @@ export default function UsersAdmin() {
   }
 
   async function handleDelete(id) {
-    const confirmDelete = confirm("Supprimer cet utilisateur ?");
+    const confirmDelete = window.confirm("Supprimer cet utilisateur ?");
 
     if (!confirmDelete) {
       return;
     }
+
+    setMessage("");
+    setError("");
 
     const data = await deleteUser(id);
 
@@ -56,56 +63,79 @@ export default function UsersAdmin() {
   }, []);
 
   return (
-    <div className="p-6 text-white">
-      <h1 className="mb-6 text-3xl text-[#EFBB6F]">Gestion des utilisateurs</h1>
+    <section className="rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-6 shadow-xl">
+      <h2 className="mb-6 font-serif text-2xl text-[#EFBB6F]">
+        Gestion des utilisateurs
+      </h2>
 
-      {message && <p className="mb-4 text-green-400">{message}</p>}
-      {error && <p className="mb-4 text-red-400">{error}</p>}
+      {message && <p className="mb-4 text-sm text-[#EFBB6F]">{message}</p>}
 
-      <table className="w-full border-collapse overflow-hidden rounded-lg">
-        <thead className="bg-[#EFBB6F]/20 text-[#EFBB6F]">
-          <tr>
-            <th className="p-3 text-left">ID</th>
-            <th className="p-3 text-left">Prénom</th>
-            <th className="p-3 text-left">Email</th>
-            <th className="p-3 text-left">Rôle</th>
-            <th className="p-3 text-left">Actions</th>
-          </tr>
-        </thead>
+      {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
 
-        <tbody>
-          {users.map((user) => (
-            <tr key={user.id} className="border-b border-white/10">
-              <td className="p-3">{user.id}</td>
-              <td className="p-3">{user.firstname}</td>
-              <td className="p-3">{user.email}</td>
-
-              <td className="p-3">
-                <select
-                  value={user.role}
-                  onChange={(event) =>
-                    handleRoleChange(user.id, event.target.value)
-                  }
-                  className="rounded bg-white px-2 py-1 text-[#070F24]"
-                >
-                  <option value="member">member</option>
-                  <option value="admin">admin</option>
-                </select>
-              </td>
-
-              <td className="p-3">
-                <button
-                  type="button"
-                  onClick={() => handleDelete(user.id)}
-                  className="rounded bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700"
-                >
-                  Supprimer
-                </button>
-              </td>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left">
+          <thead className="border-b border-white/10 text-white/60">
+            <tr>
+              <th className="px-4 py-3">ID</th>
+              <th className="px-4 py-3">Prénom</th>
+              <th className="px-4 py-3">Email</th>
+              <th className="px-4 py-3">Rôle</th>
+              <th className="px-4 py-3">Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+
+          <tbody>
+            {users.map((user) => (
+              <tr key={user.id} className="border-b border-white/5">
+                <td className="px-4 py-4 text-white/60">{user.id}</td>
+
+                <td className="px-4 py-4">{user.firstname}</td>
+
+                <td className="px-4 py-4 text-white/70">{user.email}</td>
+
+                <td className="px-4 py-4">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleRoleChange(user.id, "member")}
+                      className={`rounded-[15px] border px-4 py-1 text-sm transition ${
+                        user.role === "member"
+                          ? "border-[#CF9752] bg-[linear-gradient(to_right,#FBCC8D,#D2A167)] text-[#070F24]"
+                          : "border-[#CF9752] bg-[#070F24] text-white hover:bg-white hover:text-[#070F24]"
+                      }`}
+                    >
+                      Member
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleRoleChange(user.id, "admin")}
+                      className={`rounded-[15px] border px-4 py-1 text-sm transition ${
+                        user.role === "admin"
+                          ? "border-[#CF9752] bg-[linear-gradient(to_right,#FBCC8D,#D2A167)] text-[#070F24]"
+                          : "border-[#CF9752] bg-[#070F24] text-white hover:bg-white hover:text-[#070F24]"
+                      }`}
+                    >
+                      Admin
+                    </button>
+                  </div>
+                </td>
+
+                <td className="px-4 py-4">
+                  <AdminButtonBlue
+                    text="Supprimer"
+                    onClick={() => handleDelete(user.id)}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        {users.length === 0 && (
+          <p className="mt-4 text-white/50">Aucun utilisateur enregistré.</p>
+        )}
+      </div>
+    </section>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import RuneForm from "../../components/forms/RuneForm";
 import RunesTable from "../../components/tables/RunesTable";
 import { getRuneById } from "../../services/RuneService";
+import AdminButtonGold from "../../components/buttons/AdminButtonGold";
 
 export default function RunesManagement() {
   const [showForm, setShowForm] = useState(false);
@@ -46,15 +47,13 @@ export default function RunesManagement() {
             </p>
           </div>
 
-          <button
+          <AdminButtonGold
+            text="Ajouter une rune"
             onClick={() => {
               setRuneToEdit(null);
               setShowForm(true);
             }}
-            className="rounded-lg bg-[#EFBB6F] px-5 py-3 font-semibold text-[#070F24]"
-          >
-            Ajouter une rune
-          </button>
+          />
         </div>
 
         {showForm && (

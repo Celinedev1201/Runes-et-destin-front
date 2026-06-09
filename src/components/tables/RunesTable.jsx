@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { deleteRune, getRunes } from "../../services/RuneService";
+import AdminButtonGold from "../buttons/AdminButtonGold";
+import AdminButtonBlue from "../buttons/AdminButtonBlue";
 
 export default function RunesTable({ onEdit, refreshTable }) {
   const [runes, setRunes] = useState([]);
@@ -56,26 +58,20 @@ export default function RunesTable({ onEdit, refreshTable }) {
             {runes.map((rune) => (
               <tr key={rune.id} className="border-b border-white/5">
                 <td className="px-4 py-4 text-2xl">{rune.symbole}</td>
-
                 <td className="px-4 py-4">{rune.nom}</td>
-
                 <td className="px-4 py-4">{rune.aettir}</td>
 
                 <td className="px-4 py-4">
-                  <div className="flex gap-3">
-                    <button
+                  <div className="flex flex-wrap gap-3">
+                    <AdminButtonGold
+                      text="Modifier"
                       onClick={() => onEdit(rune.id)}
-                      className="rounded-lg border border-[#EFBB6F] px-4 py-2 text-sm text-[#EFBB6F]"
-                    >
-                      Modifier
-                    </button>
+                    />
 
-                    <button
+                    <AdminButtonBlue
+                      text="Supprimer"
                       onClick={() => handleDelete(rune.id)}
-                      className="rounded-lg border border-red-500 px-4 py-2 text-sm text-red-500"
-                    >
-                      Supprimer
-                    </button>
+                    />
                   </div>
                 </td>
               </tr>

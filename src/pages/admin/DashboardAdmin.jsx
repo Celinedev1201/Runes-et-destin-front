@@ -1,7 +1,7 @@
 import { getUser } from "../../services/AuthService";
 import AdminStats from "../../components/pages/admin/AdminStats";
 import LastMembers from "../../components/pages/admin/LastMembers";
-import LastSales from "../../components/pages/admin/LastSales";
+import LastDraws from "../../components/pages/admin/LastDraws";
 import RunesAdmin from "../../components/pages/admin/RunesAdmin";
 import DrawAdmin from "../../components/pages/admin/DrawAdmin";
 
@@ -25,7 +25,7 @@ export default function DashboardAdmin() {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <LastMembers />
-        <LastSales />
+        <LastDraws />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-2">

@@ -3,6 +3,8 @@ import RuneInfos from "../pages/admin/RuneInfos";
 import RuneInterpretations from "../pages/admin/RuneInterpretations";
 import RunePreview from "../pages/admin/RunePreview";
 import { createRune, updateRune } from "../../services/RuneService";
+import AdminButtonGold from "../buttons/AdminButtonGold";
+import AdminButtonBlue from "../buttons/AdminButtonBlue";
 
 const categories = [
   "generale",
@@ -118,50 +120,41 @@ export default function RuneForm({ runeToEdit, onSuccess, onCancel }) {
         <RunePreview rune={rune} interpretations={interpretations} />
       )}
 
-      <div className="mt-8 flex justify-between gap-4">
-        <div className="flex gap-3">
+      <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-wrap gap-3">
           {page > 1 && (
-            <button
-              type="button"
+            <AdminButtonBlue
+              text="Retour"
               disabled={isSaving}
               onClick={() => setPage(page - 1)}
-              className="rounded-lg border border-[#EFBB6F] px-5 py-2 text-[#EFBB6F] disabled:opacity-50"
-            >
-              Retour
-            </button>
+            />
           )}
 
-          <button
-            type="button"
+          <AdminButtonBlue
+            text="Annuler"
             disabled={isSaving}
             onClick={onCancel}
-            className="rounded-lg border border-white/30 px-5 py-2 text-white/70 disabled:opacity-50"
-          >
-            Annuler
-          </button>
+          />
         </div>
 
         {page < totalPages ? (
-          <button
-            type="button"
+          <AdminButtonGold
+            text="Suivant"
             disabled={isSaving}
             onClick={() => setPage(page + 1)}
-            className="rounded-lg bg-[#EFBB6F] px-5 py-2 font-semibold text-[#070F24] disabled:opacity-50"
-          >
-            Suivant
-          </button>
+          />
         ) : (
-          <button
+          <AdminButtonGold
             type="submit"
             disabled={isSaving}
-            className="rounded-lg bg-[#EFBB6F] px-5 py-2 font-semibold text-[#070F24] disabled:opacity-50"
-          >
-            {isSaving
-              ? "Enregistrement..."
-              : isEditing
-                ? "Modifier"
-                : "Enregistrer"}
-          </button>
+            text={
+              isSaving
+                ? "Enregistrement..."
+                : isEditing
+                  ? "Modifier"
+                  : "Enregistrer"
+            }
+          />
         )}
       </div>
     </form>

@@ -30,6 +30,10 @@ export default function Sidebar() {
           <SidebarButton to="/admin/users" icon="👥">
             Utilisateurs
           </SidebarButton>
+
+          <SidebarButton to="/admin/runes" icon="ᚠ">
+            Runes
+          </SidebarButton>
         </nav>
       </div>
 
