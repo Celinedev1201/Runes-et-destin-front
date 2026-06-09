@@ -22,9 +22,10 @@ const emptyRune = {
   description_generale: "",
 };
 
-export default function RuneForm({ runeToEdit, onSuccess }) {
+export default function RuneForm({ runeToEdit, onSuccess, onCancel }) {
   const [page, setPage] = useState(1);
   const [message, setMessage] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
   const [rune, setRune] = useState(emptyRune);
   const [interpretations, setInterpretations] = useState({});
 
@@ -56,11 +57,9 @@ export default function RuneForm({ runeToEdit, onSuccess }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setMessage("");
+    setIsSaving(true);
 
-    const dataToSend = {
-      rune,
-      interpretations,
-    };
+    const dataToSend = { rune, interpretations };
 
     try {
       const response = isEditing
@@ -69,14 +68,9 @@ export default function RuneForm({ runeToEdit, onSuccess }) {
 
       if (!response.success) {
         setMessage(response.message);
+        setIsSaving(false);
         return;
       }
-
-      setMessage(
-        isEditing
-          ? "Rune modifiée avec succès."
-          : "Rune enregistrée avec succès.",
-      );
 
       if (onSuccess) {
         onSuccess();
@@ -84,6 +78,7 @@ export default function RuneForm({ runeToEdit, onSuccess }) {
     } catch (error) {
       console.error(error);
       setMessage("Erreur lors de l'enregistrement.");
+      setIsSaving(false);
     }
   };
 
@@ -123,33 +118,49 @@ export default function RuneForm({ runeToEdit, onSuccess }) {
         <RunePreview rune={rune} interpretations={interpretations} />
       )}
 
-      <div className="mt-8 flex justify-between">
-        {page > 1 ? (
+      <div className="mt-8 flex justify-between gap-4">
+        <div className="flex gap-3">
+          {page > 1 && (
+            <button
+              type="button"
+              disabled={isSaving}
+              onClick={() => setPage(page - 1)}
+              className="rounded-lg border border-[#EFBB6F] px-5 py-2 text-[#EFBB6F] disabled:opacity-50"
+            >
+              Retour
+            </button>
+          )}
+
           <button
             type="button"
-            onClick={() => setPage(page - 1)}
-            className="rounded-lg border border-[#EFBB6F] px-5 py-2 text-[#EFBB6F]"
+            disabled={isSaving}
+            onClick={onCancel}
+            className="rounded-lg border border-white/30 px-5 py-2 text-white/70 disabled:opacity-50"
           >
-            Retour
+            Annuler
           </button>
-        ) : (
-          <div />
-        )}
+        </div>
 
         {page < totalPages ? (
           <button
             type="button"
+            disabled={isSaving}
             onClick={() => setPage(page + 1)}
-            className="rounded-lg bg-[#EFBB6F] px-5 py-2 font-semibold text-[#070F24]"
+            className="rounded-lg bg-[#EFBB6F] px-5 py-2 font-semibold text-[#070F24] disabled:opacity-50"
           >
             Suivant
           </button>
         ) : (
           <button
             type="submit"
-            className="rounded-lg bg-[#EFBB6F] px-5 py-2 font-semibold text-[#070F24]"
+            disabled={isSaving}
+            className="rounded-lg bg-[#EFBB6F] px-5 py-2 font-semibold text-[#070F24] disabled:opacity-50"
           >
-            {isEditing ? "Modifier" : "Enregistrer"}
+            {isSaving
+              ? "Enregistrement..."
+              : isEditing
+                ? "Modifier"
+                : "Enregistrer"}
           </button>
         )}
       </div>

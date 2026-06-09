@@ -24,7 +24,12 @@ export default function RunesManagement() {
   function handleSuccess() {
     setShowForm(false);
     setRuneToEdit(null);
-    setRefreshTable(!refreshTable);
+    setRefreshTable((value) => !value);
+  }
+
+  function handleCancel() {
+    setShowForm(false);
+    setRuneToEdit(null);
   }
 
   return (
@@ -54,7 +59,11 @@ export default function RunesManagement() {
 
         {showForm && (
           <div className="mt-8">
-            <RuneForm runeToEdit={runeToEdit} onSuccess={handleSuccess} />
+            <RuneForm
+              runeToEdit={runeToEdit}
+              onSuccess={handleSuccess}
+              onCancel={handleCancel}
+            />
           </div>
         )}
 

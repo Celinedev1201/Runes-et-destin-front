@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { deleteRune, getRunes } from "../../services/RuneService";
 
-export default function RunesTable({ onEdit }) {
+export default function RunesTable({ onEdit, refreshTable }) {
   const [runes, setRunes] = useState([]);
   const [message, setMessage] = useState("");
 
@@ -15,7 +15,7 @@ export default function RunesTable({ onEdit }) {
 
   useEffect(() => {
     loadRunes();
-  }, []);
+  }, [refreshTable]);
 
   async function handleDelete(id) {
     const confirmed = window.confirm("Voulez-vous supprimer cette rune ?");
