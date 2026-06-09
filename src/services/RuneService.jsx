@@ -43,3 +43,9 @@ export async function deleteRune(id) {
 
   return await response.json();
 }
+
+export async function getAdminStats() {
+  const response = await fetch(`${API_URL}/admin/stats`);
+
+  return await response.json();
+}

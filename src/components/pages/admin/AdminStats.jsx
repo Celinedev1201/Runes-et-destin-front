@@ -1,26 +1,49 @@
+import { useEffect, useState } from "react";
+import { getAdminStats } from "../../../services/RuneService";
+
 export default function AdminStats() {
+  const [adminStats, setAdminStats] = useState({
+    runes: 0,
+    runes_total: 49,
+    draws: 0,
+    users: 0,
+    active_runes: 0,
+  });
+
+  useEffect(() => {
+    async function loadStats() {
+      const response = await getAdminStats();
+
+      if (response.success) {
+        setAdminStats(response);
+      }
+    }
+
+    loadStats();
+  }, []);
+
   const stats = [
     {
-      title: "Ventes du mois",
-      value: "0 €",
-      icon: "💰",
+      title: "Runes enregistrées",
+      value: `${adminStats.runes} / ${adminStats.runes_total}`,
+      icon: "📜",
       color: "border-purple-500/40",
     },
     {
       title: "Nombre de tirages",
-      value: "0",
+      value: adminStats.draws,
       icon: "ᚱ",
       color: "border-blue-500/40",
     },
     {
       title: "Utilisateurs",
-      value: "2",
+      value: adminStats.users,
       icon: "👥",
       color: "border-green-500/40",
     },
     {
       title: "Runes actives",
-      value: "0",
+      value: adminStats.active_runes,
       icon: "✦",
       color: "border-[#EFBB6F]/40",
     },
@@ -39,7 +62,10 @@ export default function AdminStats() {
             </div>
 
             <div>
-              <p className="text-xs uppercase text-white/60">{stat.title}</p>
+              <p className="text-xs uppercase tracking-wider text-white/60">
+                {stat.title}
+              </p>
+
               <p className="mt-1 text-3xl font-semibold text-white">
                 {stat.value}
               </p>
