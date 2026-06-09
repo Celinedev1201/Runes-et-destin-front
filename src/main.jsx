@@ -23,7 +23,7 @@ import TiragesPremium from "./pages/membres/TiragesPremium";
 import DashboardMembre from "./pages/membres/DashboardMembre";
 
 import DashboardAdmin from "./pages/admin/DashboardAdmin";
-import UsersAdmin from "./pages/admin/UsersAdmin";
+import UsersAdmin from "./components/tables/UsersAdmin";
 import RunesManagement from "./pages/admin/RunesManagement";
 
 createRoot(document.getElementById("root")).render(
