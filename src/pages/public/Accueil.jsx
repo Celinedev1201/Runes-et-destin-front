@@ -1,7 +1,6 @@
 import HomeVideo from "../../components/pages/home/HomeVideo";
 import HomeHero from "../../components/pages/home/HomeHero";
 import HomeCards from "../../components/pages/home/HomeCards";
-import HomeFooter from "../../components/pages/home/HomeFooter";
 
 export default function Accueil() {
   return (
@@ -16,9 +15,7 @@ export default function Accueil() {
           <HomeCards />
         </div>
 
-        <div className="w-full">
-          <HomeFooter />
-        </div>
+        <div className="w-full"></div>
       </div>
     </section>
   );

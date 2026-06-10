@@ -1,4 +1,3 @@
-import HomeFooter from "../../components/pages/home/HomeFooter";
 import RegisterForm from "../../components/forms/RegisterForm";
 
 export default function Inscription() {
@@ -18,9 +17,7 @@ export default function Inscription() {
         </div>
       </section>
 
-      <div className="absolute bottom-0 left-0 z-20 w-full">
-        <HomeFooter />
-      </div>
+      <div className="absolute bottom-0 left-0 z-20 w-full"></div>
     </main>
   );
 }

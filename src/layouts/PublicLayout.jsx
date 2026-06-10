@@ -1,15 +1,17 @@
 import { Outlet } from "react-router";
-import Navbar from "../components/navbar/Navbar";  
-
-
+import Navbar from "../components/navbar/Navbar";
+import HomeFooter from "../components/pages/home/HomeFooter";
 
 export default function PublicLayout() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col bg-[#070F24]">
       <Navbar />
-      <main>
+
+      <main className="flex-1">
         <Outlet />
       </main>
+
+      <HomeFooter />
     </div>
   );
 }
