@@ -8,6 +8,7 @@ import AdminLayout from "./layouts/AdminLayout";
 
 import GuestRoute from "./components/routes/GuestRoute";
 import ProtectedRoute from "./components/routes/ProtectedRoute";
+import VerificationEmail from "./pages/public/VerificationEmail";
 
 import Accueil from "./pages/public/Accueil";
 import TestApi from "./pages/public/TestApi";
@@ -34,6 +35,10 @@ createRoot(document.getElementById("root")).render(
           <Route index element={<Accueil />} />
           <Route path="test-api" element={<TestApi />} />
           <Route path="test-protected" element={<TestProtected />} />
+          <Route
+            path="verification-email/:token"
+            element={<VerificationEmail />}
+          />
           <Route path="glossaire-des-runes" element={<GlossaireDesRunes />} />
           <Route path="a-propos" element={<APropos />} />
           <Route path="panier" element={<Panier />} />
