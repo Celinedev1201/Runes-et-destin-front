@@ -9,15 +9,19 @@ export default function APropos() {
 
       <div className="absolute inset-0 bg-[#070F24]/50" />
 
-      <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-7xl items-center px-6">
-        <div className="max-w-xl text-center lg:text-left">
-          <h2 className="text-white uppercase">À propos</h2>
+      <div className="relative z-10 flex min-h-[70vh] w-full items-center justify-center px-6 py-12">
+        <div className="w-full max-w-sm text-center sm:max-w-md md:max-w-xl lg:text-left">
+          <h2 className="text-3xl uppercase text-white sm:text-4xl">
+            À propos
+          </h2>
 
-          <h1 className="mt-2 font-serif text-4xl text-[#EFBB6F] md:text-6xl">
-            des runes d'Esothéos
+          <h1 className="mt-4 font-serif text-5xl! leading-tight text-[#EFBB6F] sm:text-6xl! md:text-7xl lg:text-8xl">
+            des runes
+            <br />
+            d&apos;Esothéos
           </h1>
 
-          <p className="mt-6 leading-7 text-white/80">
+          <p className="mx-auto mt-8 max-w-sm text-center text-lg leading-8 text-white/90 sm:max-w-md lg:mx-0 lg:text-left">
             Esothéos est une vitrine gérée par EVA - Association loi 1901. Son
             but est de former et transmettre la culture ésotérique via son site
             principal et ses sites annexes.
