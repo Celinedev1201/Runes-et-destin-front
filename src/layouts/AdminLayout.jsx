@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import Navbar from "../components/navbar/Navbar";
 import Sidebar from "../components/pages/admin/Sidebar";
+import AdminMobileFooter from "../components/pages/admin/AdminMobileFooter";
 
 export default function AdminLayout() {
   return (
@@ -10,10 +11,12 @@ export default function AdminLayout() {
       <div className="flex min-h-screen pt-16">
         <Sidebar />
 
-        <section className="flex-1 overflow-x-hidden px-8 py-8 lg:px-12">
+        <section className="flex-1 overflow-x-hidden px-4 py-8 pb-28 md:px-8 lg:px-12 lg:pb-8">
           <Outlet />
         </section>
       </div>
+
+      <AdminMobileFooter />
     </main>
   );
 }

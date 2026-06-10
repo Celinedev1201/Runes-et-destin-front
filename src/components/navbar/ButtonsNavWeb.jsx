@@ -24,7 +24,8 @@ export default function ButtonsNavWeb() {
           </button>
         </Link>
 
-        {/* PANIER */}
+        {/*
+        PANIER - Phase 2 e-commerce
         <Link to="/panier">
           <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F] hover:border-white hover:text-white transition-colors active:border-[#CF9752] active:text-[#CF9752]">
             <svg
@@ -40,6 +41,7 @@ export default function ButtonsNavWeb() {
             </svg>
           </button>
         </Link>
+         */}
       </nav>
     </>
   );
