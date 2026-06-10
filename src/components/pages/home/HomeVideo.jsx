@@ -4,7 +4,7 @@ export default function HomeVideo() {
       {/* MOBILE */}
       <div className="block md:hidden absolute inset-0">
         <img
-          src="../../../src/assets/images/image_mobile.png"
+          src="../../../images/image_mobile.png"
           alt="Hero"
           className="w-full h-full object-cover object-top"
         />
@@ -19,10 +19,7 @@ export default function HomeVideo() {
           playsInline
           className="w-full h-full object-cover object-top"
         >
-          <source
-            src="../../../src/assets/videos/video_site.mp4"
-            type="video/mp4"
-          />
+          <source src="../../../videos/video_site.mp4" type="video/mp4" />
         </video>
       </div>
     </>

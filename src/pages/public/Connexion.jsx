@@ -10,7 +10,7 @@ export default function Connexion() {
     <main className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0 block">
         <img
-          src="../../../src/assets/images/fond_connexion.png"
+          src="../../../images/fond_connexion.png"
           alt="Connexion"
           className="h-full w-full object-cover object-top"
         />

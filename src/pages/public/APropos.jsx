@@ -1,10 +1,8 @@
-import fondApropos from "../../assets/images/fond_Apropos.png";
-
 export default function APropos() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#070F24] pt-24">
       <img
-        src={fondApropos}
+        src="/images/fond_Apropos.png"
         alt="Fond à propos"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />

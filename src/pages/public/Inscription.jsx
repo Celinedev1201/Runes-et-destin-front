@@ -6,7 +6,7 @@ export default function Inscription() {
     <main className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0 block">
         <img
-          src="../../../src/assets/images/fond_inscription.png"
+          src="../../../images/fond_inscription.png"
           alt="Fond inscription"
           className="h-full w-full object-cover object-top"
         />
