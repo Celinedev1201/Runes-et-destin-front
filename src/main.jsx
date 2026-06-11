@@ -13,6 +13,7 @@ import VerificationEmail from "./pages/public/VerificationEmail";
 import Accueil from "./pages/public/Accueil";
 import TestApi from "./pages/public/TestApi";
 import GlossaireDesRunes from "./pages/public/GlossaireDesRunes";
+import RuneDetails from "./pages/public/RuneDetails";
 import APropos from "./pages/public/APropos";
 import Inscription from "./pages/public/Inscription";
 import Connexion from "./pages/public/Connexion";
@@ -35,17 +36,26 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Accueil />} />
+
           <Route path="test-api" element={<TestApi />} />
+
           <Route path="test-protected" element={<TestProtected />} />
+
           <Route
             path="verification-email/:token"
             element={<VerificationEmail />}
           />
+
           <Route path="mot-de-passe-oublie" element={<MotDePasseOublie />} />
+
           <Route path="reset-password/:token" element={<ResetPassword />} />
 
           <Route path="glossaire-des-runes" element={<GlossaireDesRunes />} />
+
+          <Route path="glossaire-des-runes/:id" element={<RuneDetails />} />
+
           <Route path="a-propos" element={<APropos />} />
+
           <Route path="panier" element={<Panier />} />
 
           <Route
@@ -103,7 +113,9 @@ createRoot(document.getElementById("root")).render(
           }
         >
           <Route index element={<DashboardAdmin />} />
+
           <Route path="users" element={<UsersAdmin />} />
+
           <Route path="runes" element={<RunesManagement />} />
         </Route>
       </Routes>
