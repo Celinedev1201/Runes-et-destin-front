@@ -10,7 +10,7 @@ export default function LoginForm({ login }) {
       onSubmit={login.handleSubmit}
       className="w-full max-w-md rounded-lg border border-[#EFBB6F]/70 bg-[#070F24]/70 px-6 py-8 text-[#F2C76F] shadow-2xl backdrop-blur-sm"
     >
-      <h2 className="mb-6 text-center font-cormorantuppercase tracking-wide">
+      <h2 className="mb-6 text-center font-cormorant uppercase tracking-wide">
         Se connecter
       </h2>
 
@@ -53,9 +53,13 @@ export default function LoginForm({ login }) {
       )}
 
       <div className="mb-5 pb-2 text-left">
-        <a href="#" className="text-[#EFBB6F] underline hover:text-[#F2C76F]">
+        <button
+          type="button"
+          onClick={() => navigate("/mot-de-passe-oublie")}
+          className="text-[#EFBB6F] underline hover:text-[#F2C76F]"
+        >
           Mot de passe oublié ?
-        </a>
+        </button>
       </div>
 
       <div className="mt-6 flex flex-col items-center justify-center gap-4 pb-3 sm:flex-row">

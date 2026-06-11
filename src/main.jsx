@@ -16,6 +16,8 @@ import GlossaireDesRunes from "./pages/public/GlossaireDesRunes";
 import APropos from "./pages/public/APropos";
 import Inscription from "./pages/public/Inscription";
 import Connexion from "./pages/public/Connexion";
+import MotDePasseOublie from "./pages/public/MotDePasseOublie";
+import ResetPassword from "./pages/public/ResetPassword";
 import Panier from "./pages/public/Panier";
 import TestProtected from "./pages/public/TestProtected";
 
@@ -39,6 +41,9 @@ createRoot(document.getElementById("root")).render(
             path="verification-email/:token"
             element={<VerificationEmail />}
           />
+          <Route path="mot-de-passe-oublie" element={<MotDePasseOublie />} />
+          <Route path="reset-password/:token" element={<ResetPassword />} />
+
           <Route path="glossaire-des-runes" element={<GlossaireDesRunes />} />
           <Route path="a-propos" element={<APropos />} />
           <Route path="panier" element={<Panier />} />
