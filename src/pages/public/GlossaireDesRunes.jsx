@@ -90,7 +90,7 @@ export default function GlossaireDesRunes() {
       <div className="fixed inset-0 bg-[#070F24]/85" />
 
       <section className="relative z-10 mx-auto max-w-7xl px-6 py-24">
-        <h1 className="mb-4 text-center text-4xl font-bold text-[#EFBB6F] md:text-5xl">
+        <h1 className="mb-4 text-center text-4xl! font-bold text-[#EFBB6F] md:text-5xl">
           Glossaire des Runes
         </h1>
 

@@ -48,7 +48,7 @@ export default function RuneAccordion({ interpretations }) {
 
   return (
     <section>
-      <h2 className="mb-8 font-serif text-3xl uppercase tracking-[0.12em] text-[#EFBB6F]">
+      <h2 className="mb-8 break-words font-serif text-3xl! leading-tight uppercase tracking-[0.05em] text-[#EFBB6F] sm:text-4xl! sm:tracking-[0.12em]">
         Interprétations
       </h2>
 
@@ -61,13 +61,13 @@ export default function RuneAccordion({ interpretations }) {
               <button
                 type="button"
                 onClick={() => setOpenDomaine(isOpen ? "" : domaine)}
-                className="flex w-full items-center justify-between py-6 text-left"
+                className="flex w-full items-start justify-between gap-4 py-6 text-left"
               >
-                <span className="text-sm uppercase tracking-[0.3em] text-[#EFBB6F]">
+                <span className="min-w-0 flex-1 break-words text-sm uppercase tracking-[0.12em] text-[#EFBB6F] sm:tracking-[0.3em]">
                   {formatLabel(domaine)}
                 </span>
 
-                <span className="text-xl text-[#EFBB6F]">
+                <span className="shrink-0 text-xl text-[#EFBB6F]">
                   {isOpen ? "−" : "+"}
                 </span>
               </button>
@@ -85,7 +85,7 @@ export default function RuneAccordion({ interpretations }) {
 
                     return (
                       <div key={etat} className="mb-10 last:mb-0">
-                        <h3 className="mb-6 text-sm uppercase tracking-[0.25em] text-white">
+                        <h3 className="mb-6 break-words text-sm uppercase tracking-[0.12em] text-white sm:tracking-[0.25em]">
                           Rune {formatLabel(etat)}
                         </h3>
 
@@ -95,11 +95,11 @@ export default function RuneAccordion({ interpretations }) {
                               key={role}
                               className="border-l border-[#EFBB6F]/30 pl-5"
                             >
-                              <h4 className="mb-2 text-sm uppercase tracking-[0.2em] text-[#EFBB6F]">
+                              <h4 className="mb-2 break-words text-sm uppercase tracking-[0.12em] text-[#EFBB6F] sm:tracking-[0.2em]">
                                 {formatLabel(role)}
                               </h4>
 
-                              <p className="leading-8 text-gray-300">
+                              <p className="break-words leading-8 text-gray-300">
                                 {getInterpretation(etat, domaine, role)}
                               </p>
                             </div>
