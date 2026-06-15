@@ -4,6 +4,7 @@ import GlossaireFilters from "../../components/glossaire/GlossaireFilters";
 import RuneCard from "../../components/glossaire/RuneCard";
 
 const fondGlossaire = "/images/fond_glossaire.png";
+const runesPerPage = 9;
 
 export default function GlossaireDesRunes() {
   const [runes, setRunes] = useState([]);
@@ -12,6 +13,7 @@ export default function GlossaireDesRunes() {
   const [selectedDomaine, setSelectedDomaine] = useState("");
   const [searchBienfaits, setSearchBienfaits] = useState("");
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const domaines = [
     "generale",
@@ -51,6 +53,10 @@ export default function GlossaireDesRunes() {
     loadRunes();
   }, []);
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchName, selectedAettir, selectedDomaine, searchBienfaits]);
+
   const aettirs = [...new Set(runes.map((rune) => rune.aettir))];
 
   const filteredRunes = runes.filter((rune) => {
@@ -77,6 +83,13 @@ export default function GlossaireDesRunes() {
 
     return nameMatch && aettirMatch && domaineMatch && bienfaitsMatch;
   });
+
+  const totalPages = Math.ceil(filteredRunes.length / runesPerPage);
+  const startIndex = (currentPage - 1) * runesPerPage;
+  const paginatedRunes = filteredRunes.slice(
+    startIndex,
+    startIndex + runesPerPage,
+  );
 
   return (
     <main className="relative min-h-screen overflow-hidden">
@@ -123,11 +136,45 @@ export default function GlossaireDesRunes() {
           </p>
         )}
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filteredRunes.map((rune) => (
-            <RuneCard key={rune.id} rune={rune} />
-          ))}
-        </div>
+        {!loading && filteredRunes.length > 0 && (
+          <>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {paginatedRunes.map((rune) => (
+                <RuneCard key={rune.id} rune={rune} />
+              ))}
+            </div>
+
+            {totalPages > 1 && (
+              <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  disabled={currentPage === 1}
+                  onClick={() =>
+                    setCurrentPage((page) => Math.max(page - 1, 1))
+                  }
+                  className="rounded-xl border border-[#EFBB6F]/40 px-4 py-2 text-sm font-semibold text-[#EFBB6F] transition hover:border-[#EFBB6F] hover:bg-[#EFBB6F]/10 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Précédent
+                </button>
+
+                <p className="rounded-xl border border-white/10 bg-[#070F24]/70 px-4 py-2 text-sm text-white/70">
+                  Page {currentPage} / {totalPages}
+                </p>
+
+                <button
+                  type="button"
+                  disabled={currentPage === totalPages}
+                  onClick={() =>
+                    setCurrentPage((page) => Math.min(page + 1, totalPages))
+                  }
+                  className="rounded-xl border border-[#EFBB6F]/40 px-4 py-2 text-sm font-semibold text-[#EFBB6F] transition hover:border-[#EFBB6F] hover:bg-[#EFBB6F]/10 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Suivant
+                </button>
+              </div>
+            )}
+          </>
+        )}
       </section>
     </main>
   );
