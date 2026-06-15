@@ -50,6 +50,7 @@ export default function RunesTable({ onEdit, refreshTable }) {
               <th className="px-4 py-3">Symbole</th>
               <th className="px-4 py-3">Nom</th>
               <th className="px-4 py-3">Aettir</th>
+              <th className="px-4 py-3">État</th>
               <th className="px-4 py-3">Actions</th>
             </tr>
           </thead>
@@ -57,9 +58,23 @@ export default function RunesTable({ onEdit, refreshTable }) {
           <tbody>
             {runes.map((rune) => (
               <tr key={rune.id} className="border-b border-white/5">
-                <td className="px-4 py-4 text-2xl">{rune.symbole}</td>
+                <td className="px-4 py-4 text-2xl">
+                  <span
+                    className={`inline-block ${
+                      rune.etat === "renversee" ? "rotate-180" : ""
+                    }`}
+                  >
+                    {rune.symbole}
+                  </span>
+                </td>
+
                 <td className="px-4 py-4">{rune.nom}</td>
+
                 <td className="px-4 py-4">{rune.aettir}</td>
+
+                <td className="px-4 py-4">
+                  {rune.etat === "renversee" ? "Renversée" : "Droite"}
+                </td>
 
                 <td className="px-4 py-4">
                   <div className="flex flex-wrap gap-3">

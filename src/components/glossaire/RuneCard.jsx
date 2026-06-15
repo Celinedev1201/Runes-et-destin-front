@@ -4,7 +4,13 @@ export default function RuneCard({ rune }) {
   return (
     <article className="rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/80 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#EFBB6F]">
       <div className="mb-4 text-center text-6xl text-[#EFBB6F]">
-        {rune.symbole}
+        <span
+          className={`inline-block ${
+            rune.etat === "renversee" ? "rotate-180" : ""
+          }`}
+        >
+          {rune.symbole}
+        </span>
       </div>
 
       <h2 className="mb-2 text-center text-2xl font-bold text-white">

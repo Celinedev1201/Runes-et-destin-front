@@ -69,6 +69,7 @@ export default function RuneDetails() {
           symbole={rune.symbole}
           nom={rune.nom}
           aettir={rune.aettir}
+          etat={rune.etat}
         />
 
         <RuneDescription description={rune.description_generale} />

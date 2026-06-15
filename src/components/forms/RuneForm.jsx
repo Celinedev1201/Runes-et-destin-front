@@ -47,7 +47,7 @@ export default function RuneForm({ runeToEdit, onSuccess, onCancel }) {
       nom: runeToEdit.nom || "",
       symbole: runeToEdit.symbole || "",
       aettir: runeToEdit.aettir || "",
-      etat: "droite",
+      etat: runeToEdit.etat || "droite",
       description_courte: runeToEdit.description_courte || "",
       description_generale: runeToEdit.description_generale || "",
     });
