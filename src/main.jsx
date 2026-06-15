@@ -21,6 +21,7 @@ import MotDePasseOublie from "./pages/public/MotDePasseOublie";
 import ResetPassword from "./pages/public/ResetPassword";
 import Panier from "./pages/public/Panier";
 import TestProtected from "./pages/public/TestProtected";
+import TirageDuJour from "./pages/public/TirageDuJour";
 
 import TirageGratuit from "./pages/membres/TirageGratuit";
 import TiragesPremium from "./pages/membres/TiragesPremium";
@@ -40,6 +41,7 @@ createRoot(document.getElementById("root")).render(
           <Route path="test-api" element={<TestApi />} />
 
           <Route path="test-protected" element={<TestProtected />} />
+          <Route path="tirage-du-jour" element={<TirageDuJour />} />
 
           <Route
             path="verification-email/:token"
