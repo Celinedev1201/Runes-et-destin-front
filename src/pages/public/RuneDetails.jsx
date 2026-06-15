@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { getRuneById } from "../../services/RuneService";
-import fondGlossaire from "/public/images/fond_glossaire.png";
 import RuneHeader from "../../components/glossaire/RuneHeader";
 import RuneDescription from "../../components/glossaire/RuneDescription";
 import RuneAccordion from "../../components/glossaire/RuneAccordion";
+
+const fondGlossaire = "/images/fond_glossaire.png";
 
 export default function RuneDetails() {
   const { id } = useParams();

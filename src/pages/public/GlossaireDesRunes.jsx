@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { getRunes, getRuneById } from "../../services/RuneService";
-import fondGlossaire from "/public/images/fond_glossaire.png";
 import GlossaireFilters from "../../components/glossaire/GlossaireFilters";
 import RuneCard from "../../components/glossaire/RuneCard";
+
+const fondGlossaire = "/images/fond_glossaire.png";
 
 export default function GlossaireDesRunes() {
   const [runes, setRunes] = useState([]);
