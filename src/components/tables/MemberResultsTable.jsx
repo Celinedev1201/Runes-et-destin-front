@@ -24,7 +24,7 @@ export default function MemberResultsTable({ results, loading, onDelete }) {
 
   return (
     <div className="overflow-x-auto rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/80">
-      <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+      <table className="w-full min-w-190 border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-[#EFBB6F]/20 text-[#EFBB6F]">
             <th className="px-4 py-3 font-medium">Date</th>
