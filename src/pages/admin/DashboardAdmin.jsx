@@ -30,7 +30,6 @@ export default function DashboardAdmin() {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <RunesAdmin />
-        <DrawAdmin />
       </div>
     </div>
   );
