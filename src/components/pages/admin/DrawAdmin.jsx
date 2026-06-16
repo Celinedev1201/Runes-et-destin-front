@@ -1,26 +1,78 @@
-import { useNavigate } from "react-router";
-import AdminButtonBlue from "../../buttons/AdminButtonBlue";
+import { useEffect, useState } from "react";
+import AdminResultsTable from "../../tables/AdminResultsTable";
+import {
+  deleteAdminResult,
+  getAdminResults,
+} from "../../../services/AdminResultService";
 
 export default function DrawAdmin() {
-  const navigate = useNavigate();
+  const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState("");
+
+  async function loadResults() {
+    setLoading(true);
+
+    const response = await getAdminResults();
+
+    if (response.success) {
+      setResults(response.results);
+    } else {
+      setMessage(response.message || "Impossible de charger les tirages.");
+    }
+
+    setLoading(false);
+  }
+
+  async function handleDelete(id) {
+    const confirmDelete = window.confirm(
+      "Voulez-vous vraiment supprimer ce tirage ?",
+    );
+
+    if (!confirmDelete) {
+      return;
+    }
+
+    const response = await deleteAdminResult(id);
+
+    if (response.success) {
+      setResults((currentResults) =>
+        currentResults.filter((result) => result.id !== id),
+      );
+      setMessage("Tirage supprimé avec succès.");
+    } else {
+      setMessage(response.message || "Erreur lors de la suppression.");
+    }
+  }
+
+  useEffect(() => {
+    loadResults();
+  }, []);
 
   return (
-    <section className="rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-6 shadow-xl">
-      <h2 className="font-serif text-2xl text-[#EFBB6F]">
-        Gestion des tirages
-      </h2>
+    <section className="space-y-6">
+      <header className="rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 px-6 py-5 shadow-xl">
+        <h1 className="font-serif text-4xl text-white md:text-5xl">
+          Gestion des tirages
+          <span className="ml-3 text-[#EFBB6F]">✦</span>
+        </h1>
 
-      <p className="mt-3 text-sm leading-6 text-white/60">
-        Gérez les tirages gratuits, premium, leurs positions et leurs
-        paramètres.
-      </p>
+        <p className="mt-2 text-sm text-white/60">
+          Consultez et gérez les tirages réalisés sur la plateforme.
+        </p>
+      </header>
 
-      <div className="mt-6">
-        <AdminButtonBlue
-          text="Gérer les tirages"
-          onClick={() => navigate("/admin/tirages")}
-        />
-      </div>
+      {message && (
+        <p className="rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 px-6 py-4 text-sm text-white/80">
+          {message}
+        </p>
+      )}
+
+      <AdminResultsTable
+        results={results}
+        loading={loading}
+        onDelete={handleDelete}
+      />
     </section>
   );
 }

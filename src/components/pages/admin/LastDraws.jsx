@@ -1,18 +1,46 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+import AdminButtonBlue from "../../buttons/AdminButtonBlue";
+import { getAdminResults } from "../../../services/AdminResultService";
+
 export default function LastDraws() {
-  const draws = [];
+  const [draws, setDraws] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    loadDraws();
+  }, []);
+
+  async function loadDraws() {
+    const response = await getAdminResults();
+
+    if (response.success) {
+      setDraws(response.results.slice(0, 5));
+    }
+  }
+
+  function formatDate(date) {
+    if (!date) {
+      return "Date inconnue";
+    }
+
+    return new Date(date).toLocaleDateString("fr-FR");
+  }
 
   return (
     <section className="rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-5 shadow-xl">
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between gap-4">
         <h2 className="font-serif text-2xl text-[#EFBB6F]">Derniers tirages</h2>
 
-        <button className="rounded-lg border border-[#EFBB6F]/40 px-4 py-2 text-xs text-[#EFBB6F] transition hover:bg-[#EFBB6F] hover:text-[#070F24]">
-          Voir tous
-        </button>
+        <AdminButtonBlue
+          text="Voir tous"
+          onClick={() => navigate("/admin/tirages")}
+          className="px-4! py-2! text-xs!"
+        />
       </div>
 
       {draws.length === 0 ? (
-        <div className="flex min-h-[250px] flex-col items-center justify-center rounded-xl border border-dashed border-white/10 text-center">
+        <div className="flex min-h-62.5 flex-col items-center justify-center rounded-xl border border-dashed border-white/10 text-center">
           <span className="text-5xl">ᚱ</span>
 
           <p className="mt-4 text-lg font-semibold text-white">
@@ -36,13 +64,17 @@ export default function LastDraws() {
             </thead>
 
             <tbody>
-              {draws.map((draw, index) => (
-                <tr key={index} className="border-t border-white/10">
-                  <td className="px-4 py-3 text-white/70">{draw.date}</td>
+              {draws.map((draw) => (
+                <tr key={draw.id} className="border-t border-white/10">
+                  <td className="px-4 py-3 text-white/70">
+                    {formatDate(draw.created_at)}
+                  </td>
 
-                  <td className="px-4 py-3">{draw.user}</td>
+                  <td className="px-4 py-3">
+                    {draw.user_firstname || "Anonyme"}
+                  </td>
 
-                  <td className="px-4 py-3 text-white/70">{draw.type}</td>
+                  <td className="px-4 py-3 text-white/70">{draw.draw_name}</td>
                 </tr>
               ))}
             </tbody>

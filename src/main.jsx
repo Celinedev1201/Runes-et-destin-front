@@ -30,7 +30,7 @@ import DashboardMembre from "./pages/membres/DashboardMembre";
 import DashboardAdmin from "./pages/admin/DashboardAdmin";
 import UsersAdmin from "./components/tables/UsersAdmin";
 import RunesManagement from "./pages/admin/RunesManagement";
-import DrawsAdmin from "./components/pages/admin/DrawAdmin";
+import DrawAdmin from "./components/pages/admin/DrawAdmin";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -112,7 +112,7 @@ createRoot(document.getElementById("root")).render(
           <Route index element={<DashboardAdmin />} />
           <Route path="users" element={<UsersAdmin />} />
           <Route path="runes" element={<RunesManagement />} />
-          <Route path="tirages" element={<DrawsAdmin />} />
+          <Route path="tirages" element={<DrawAdmin />} />
         </Route>
       </Routes>
     </BrowserRouter>
