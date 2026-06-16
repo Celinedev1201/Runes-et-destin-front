@@ -30,6 +30,7 @@ import DashboardMembre from "./pages/membres/DashboardMembre";
 import DashboardAdmin from "./pages/admin/DashboardAdmin";
 import UsersAdmin from "./components/tables/UsersAdmin";
 import RunesManagement from "./pages/admin/RunesManagement";
+import DrawsAdmin from "./components/pages/admin/DrawAdmin";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -39,7 +40,6 @@ createRoot(document.getElementById("root")).render(
           <Route index element={<Accueil />} />
 
           <Route path="test-api" element={<TestApi />} />
-
           <Route path="test-protected" element={<TestProtected />} />
           <Route path="tirage-du-jour" element={<TirageDuJour />} />
 
@@ -49,15 +49,10 @@ createRoot(document.getElementById("root")).render(
           />
 
           <Route path="mot-de-passe-oublie" element={<MotDePasseOublie />} />
-
           <Route path="reset-password/:token" element={<ResetPassword />} />
-
           <Route path="glossaire-des-runes" element={<GlossaireDesRunes />} />
-
           <Route path="glossaire-des-runes/:id" element={<RuneDetails />} />
-
           <Route path="a-propos" element={<APropos />} />
-
           <Route path="panier" element={<Panier />} />
 
           <Route
@@ -115,10 +110,9 @@ createRoot(document.getElementById("root")).render(
           }
         >
           <Route index element={<DashboardAdmin />} />
-
           <Route path="users" element={<UsersAdmin />} />
-
           <Route path="runes" element={<RunesManagement />} />
+          <Route path="tirages" element={<DrawsAdmin />} />
         </Route>
       </Routes>
     </BrowserRouter>

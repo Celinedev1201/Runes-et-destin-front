@@ -34,6 +34,10 @@ export default function Sidebar() {
           <SidebarButton to="/admin/runes" icon="ᚠ">
             Runes
           </SidebarButton>
+
+          <SidebarButton to="/admin/tirages" icon="ᚱ">
+            Tirages
+          </SidebarButton>
         </nav>
       </div>
 

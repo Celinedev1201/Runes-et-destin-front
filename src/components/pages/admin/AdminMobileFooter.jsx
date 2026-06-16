@@ -11,12 +11,12 @@ export default function AdminMobileFooter() {
 
   return (
     <footer className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#EFBB6F]/20 bg-[#050B18] p-3 lg:hidden">
-      <nav className="flex items-center justify-around gap-2">
+      <nav className="flex items-center justify-around gap-2 overflow-x-auto">
         <NavLink
           to="/admin"
           end
           className={({ isActive }) =>
-            `rounded-lg px-3 py-2 text-sm transition ${
+            `rounded-lg px-3 py-2 text-sm whitespace-nowrap transition ${
               isActive
                 ? "border border-[#EFBB6F]/40 bg-[#EFBB6F]/15 text-[#EFBB6F]"
                 : "text-white/80 hover:text-[#EFBB6F]"
@@ -29,7 +29,7 @@ export default function AdminMobileFooter() {
         <NavLink
           to="/admin/users"
           className={({ isActive }) =>
-            `rounded-lg px-3 py-2 text-sm transition ${
+            `rounded-lg px-3 py-2 text-sm whitespace-nowrap transition ${
               isActive
                 ? "border border-[#EFBB6F]/40 bg-[#EFBB6F]/15 text-[#EFBB6F]"
                 : "text-white/80 hover:text-[#EFBB6F]"
@@ -42,7 +42,7 @@ export default function AdminMobileFooter() {
         <NavLink
           to="/admin/runes"
           className={({ isActive }) =>
-            `rounded-lg px-3 py-2 text-sm transition ${
+            `rounded-lg px-3 py-2 text-sm whitespace-nowrap transition ${
               isActive
                 ? "border border-[#EFBB6F]/40 bg-[#EFBB6F]/15 text-[#EFBB6F]"
                 : "text-white/80 hover:text-[#EFBB6F]"
@@ -52,10 +52,23 @@ export default function AdminMobileFooter() {
           Runes
         </NavLink>
 
+        <NavLink
+          to="/admin/tirages"
+          className={({ isActive }) =>
+            `rounded-lg px-3 py-2 text-sm whitespace-nowrap transition ${
+              isActive
+                ? "border border-[#EFBB6F]/40 bg-[#EFBB6F]/15 text-[#EFBB6F]"
+                : "text-white/80 hover:text-[#EFBB6F]"
+            }`
+          }
+        >
+          Tirages
+        </NavLink>
+
         <button
           type="button"
           onClick={handleLogout}
-          className="rounded-lg px-3 py-2 text-sm text-white/80 transition hover:text-[#EFBB6F]"
+          className="rounded-lg px-3 py-2 text-sm whitespace-nowrap text-white/80 transition hover:text-[#EFBB6F]"
         >
           Déconnexion
         </button>

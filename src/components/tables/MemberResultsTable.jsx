@@ -1,3 +1,6 @@
+import AdminButtonBlue from "../buttons/AdminButtonBlue";
+import AdminButtonGold from "../buttons/AdminButtonGold";
+
 export default function MemberResultsTable({ results, loading, onDelete }) {
   function formatDate(date) {
     if (!date) {
@@ -50,20 +53,13 @@ export default function MemberResultsTable({ results, loading, onDelete }) {
 
               <td className="px-4 py-4">
                 <div className="flex justify-end gap-3">
-                  <button
-                    type="button"
-                    className="rounded-xl border border-[#EFBB6F] px-4 py-2 text-xs text-[#EFBB6F] transition hover:bg-[#EFBB6F] hover:text-[#070F24]"
-                  >
-                    PDF
-                  </button>
+                  <AdminButtonGold text="PDF" className="px-4! py-2!" />
 
-                  <button
-                    type="button"
+                  <AdminButtonBlue
+                    text="Supprimer"
                     onClick={() => onDelete(result.id)}
-                    className="rounded-xl border border-red-400/60 px-4 py-2 text-xs text-red-300 transition hover:bg-red-400 hover:text-[#070F24]"
-                  >
-                    Supprimer
-                  </button>
+                    className="px-4! py-2!"
+                  />
                 </div>
               </td>
             </tr>

@@ -1,4 +1,9 @@
+import { useNavigate } from "react-router";
+import AdminButtonBlue from "../../buttons/AdminButtonBlue";
+
 export default function DrawAdmin() {
+  const navigate = useNavigate();
+
   return (
     <section className="rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-6 shadow-xl">
       <h2 className="font-serif text-2xl text-[#EFBB6F]">
@@ -10,9 +15,12 @@ export default function DrawAdmin() {
         paramètres.
       </p>
 
-      <button className="mt-6 rounded-lg border border-[#EFBB6F] px-5 py-2 text-sm text-[#EFBB6F] hover:bg-[#EFBB6F] hover:text-[#070F24]">
-        Gérer les tirages
-      </button>
+      <div className="mt-6">
+        <AdminButtonBlue
+          text="Gérer les tirages"
+          onClick={() => navigate("/admin/tirages")}
+        />
+      </div>
     </section>
   );
 }
