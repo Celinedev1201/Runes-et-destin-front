@@ -1,87 +1,54 @@
 import { useState } from "react";
 import Separator from "../../components/deco/Separator";
-import RuneBag from "../../components/draws/RuneBag";
-import RuneStone from "../../components/draws/RuneStone";
-import FlyingRuneStone from "../../components/draws/FlyingRuneStone";
 import DrawQuestionForm from "../../components/forms/DrawQuestionForm";
-
-const fakeRunes = [
-  {
-    position: "Passé",
-    symbole: "ᚠ",
-    nom: "Fehu",
-    etat: "droite",
-    interpretation:
-      "Dans le passé, Fehu indique une période marquée par les ressources, les acquis ou la construction d’une sécurité matérielle. Ce qui a été obtenu auparavant influence encore la situation actuelle.",
-  },
-  {
-    position: "Présent",
-    symbole: "ᚢ",
-    nom: "Uruz",
-    etat: "droite",
-    interpretation:
-      "Dans le présent, Uruz révèle une force intérieure disponible. La situation demande courage, endurance et capacité à traverser une transformation sans fuir l’effort nécessaire.",
-  },
-  {
-    position: "Futur",
-    symbole: "ᚱ",
-    nom: "Raidho",
-    etat: "renversee",
-    interpretation:
-      "Dans le futur, Raidho renversée invite à ralentir et à revoir la direction prise. Un détour, un retard ou un ajustement peut être nécessaire avant d’avancer plus justement.",
-  },
-];
+import DrawAnimation from "../../components/draws/DrawAnimation";
+import AdminButtonGold from "../../components/buttons/AdminButtonGold";
+import { createNornesDraw } from "../../services/DrawService";
 
 export default function TirageGratuit() {
   const [question, setQuestion] = useState("");
   const [category, setCategory] = useState("");
   const [drawStarted, setDrawStarted] = useState(false);
+  const [drawData, setDrawData] = useState([]);
+  const [message, setMessage] = useState("");
+  const [isLoadingDraw, setIsLoadingDraw] = useState(false);
 
-  const [drawnRunes, setDrawnRunes] = useState([]);
-  const [isShaking, setIsShaking] = useState(false);
-  const [flyingRune, setFlyingRune] = useState(null);
-  const [flyingIndex, setFlyingIndex] = useState(null);
-  const [flyingStep, setFlyingStep] = useState(null);
+  async function handleStartDraw() {
+    setMessage("");
+    setIsLoadingDraw(true);
 
-  function handleStartDraw() {
-    setDrawStarted(true);
+    try {
+      const response = await createNornesDraw(question, category);
+
+      if (!response.success) {
+        setMessage(response.message || "Erreur lors du tirage.");
+        return;
+      }
+
+      const formattedDraw = response.draw.map((item) => ({
+        position: item.position,
+        symbole: item.rune.symbole,
+        nom: item.rune.nom,
+        etat: item.rune.etat,
+        interpretation: item.interpretation,
+      }));
+
+      setDrawData(formattedDraw);
+      setDrawStarted(true);
+    } catch (error) {
+      console.error(error);
+      setMessage("Erreur de connexion au serveur.");
+    } finally {
+      setIsLoadingDraw(false);
+    }
   }
 
-  function handleDrawRune() {
-    if (isShaking || flyingRune || drawnRunes.length >= 3) {
-      return;
-    }
-
-    const index = drawnRunes.length;
-    const selectedRune = fakeRunes[index];
-
-    setIsShaking(true);
-
-    setTimeout(() => {
-      setIsShaking(false);
-      setFlyingRune(selectedRune);
-      setFlyingIndex(index);
-      setFlyingStep("out");
-
-      setTimeout(() => {
-        setFlyingStep("pause");
-      }, 300);
-
-      setTimeout(() => {
-        setFlyingStep("slide");
-      }, 650);
-
-      setTimeout(() => {
-        setFlyingStep("flip");
-      }, 1200);
-
-      setTimeout(() => {
-        setDrawnRunes((current) => [...current, selectedRune]);
-        setFlyingRune(null);
-        setFlyingIndex(null);
-        setFlyingStep(null);
-      }, 1700);
-    }, 500);
+  function handleResetDraw() {
+    setQuestion("");
+    setCategory("");
+    setDrawStarted(false);
+    setDrawData([]);
+    setMessage("");
   }
 
   return (
@@ -110,6 +77,12 @@ export default function TirageGratuit() {
           <Separator />
         </div>
 
+        {message && (
+          <p className="mx-auto mt-8 max-w-2xl rounded-2xl border border-red-400/30 bg-red-950/40 px-6 py-4 text-sm text-red-200">
+            {message}
+          </p>
+        )}
+
         {!drawStarted ? (
           <div className="mt-12">
             <DrawQuestionForm
@@ -118,6 +91,7 @@ export default function TirageGratuit() {
               category={category}
               setCategory={setCategory}
               onStart={handleStartDraw}
+              isLoading={isLoadingDraw}
             />
           </div>
         ) : (
@@ -128,39 +102,13 @@ export default function TirageGratuit() {
               </p>
             )}
 
-            <RuneBag
-              onClick={handleDrawRune}
-              isShaking={isShaking}
-              disabled={drawnRunes.length >= 3 || Boolean(flyingRune)}
-            />
+            <DrawAnimation drawData={drawData} />
 
-            <FlyingRuneStone
-              rune={flyingRune}
-              targetIndex={flyingIndex}
-              step={flyingStep}
-            />
-
-            <p className="mt-5 text-sm italic text-[#EFBB6F]">
-              {drawnRunes.length < 3
-                ? `Cliquez sur le sac pour tirer la rune ${
-                    drawnRunes.length + 1
-                  }/3`
-                : "Votre tirage est complet."}
-            </p>
-
-            <div className="mt-14 grid gap-8 md:grid-cols-3">
-              {fakeRunes.map((rune, index) => (
-                <article
-                  key={rune.position}
-                  className="min-h-80 rounded-2xl border border-[#EFBB6F]/30 bg-[#050B18]/80 p-7 text-center shadow-xl backdrop-blur-sm"
-                >
-                  <h2 className="mb-6 text-xl uppercase tracking-[0.25em] text-[#EFBB6F]">
-                    {rune.position}
-                  </h2>
-
-                  <RuneStone rune={drawnRunes[index]} />
-                </article>
-              ))}
+            <div className="mt-12 flex justify-center">
+              <AdminButtonGold
+                text="Nouveau tirage"
+                onClick={handleResetDraw}
+              />
             </div>
           </>
         )}
