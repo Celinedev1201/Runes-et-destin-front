@@ -1,18 +1,23 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap");
-@import "tailwindcss";  
+@import "tailwindcss";
 
 body {
-  background-color: #070F24;
+  background-color: #070f24;
 }
 
-h1, h2, h3, h4, h5{
-  font-family: 'Cormorant Garamond', serif;
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Cormorant Garamond", serif;
   text-transform: uppercase;
 }
 
-p, h6 {
-  font-family: 'Lora', serif;
+p,
+h6 {
+  font-family: "Lora", serif;
   font-size: 1rem;
 }
 
@@ -38,4 +43,26 @@ h5 {
 
 h6 {
   text-transform: uppercase;
+}
+
+@keyframes flyRune {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -140px) scale(0.4) rotate(-20deg);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -60px) scale(0.75) rotate(12deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(-50%, 80px) scale(1.05) rotate(-6deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 190px) scale(1) rotate(0deg);
+  }
 }
