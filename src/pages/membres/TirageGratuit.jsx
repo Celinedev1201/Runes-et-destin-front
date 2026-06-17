@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Separator from "../../components/deco/Separator";
 import DrawQuestionForm from "../../components/forms/DrawQuestionForm";
 import DrawAnimation from "../../components/draws/DrawAnimation";
@@ -10,12 +10,18 @@ export default function TirageGratuit() {
   const [category, setCategory] = useState("");
   const [drawStarted, setDrawStarted] = useState(false);
   const [drawData, setDrawData] = useState([]);
+  const [drawnRunes, setDrawnRunes] = useState([]);
   const [message, setMessage] = useState("");
   const [isLoadingDraw, setIsLoadingDraw] = useState(false);
+  const [showDescriptions, setShowDescriptions] = useState(false);
+
+  const descriptionsRef = useRef(null);
 
   async function handleStartDraw() {
     setMessage("");
     setIsLoadingDraw(true);
+    setShowDescriptions(false);
+    setDrawnRunes([]);
 
     try {
       const response = await createNornesDraw(question, category);
@@ -43,16 +49,29 @@ export default function TirageGratuit() {
     }
   }
 
+function handleDrawComplete() {
+  setTimeout(() => {
+    setShowDescriptions(true);
+
+    descriptionsRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, 2000);
+}
+
   function handleResetDraw() {
     setQuestion("");
     setCategory("");
     setDrawStarted(false);
     setDrawData([]);
+    setDrawnRunes([]);
     setMessage("");
+    setShowDescriptions(false);
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden px-6 py-24 text-white">
+    <main className="relative min-h-screen px-6 py-24 text-white">
       <div className="fixed inset-0">
         <img
           src="/images/fond_nornes.png"
@@ -102,7 +121,66 @@ export default function TirageGratuit() {
               </p>
             )}
 
-            <DrawAnimation drawData={drawData} />
+            <div className="mt-12">
+              <DrawAnimation
+                drawData={drawData}
+                onDrawnRunesChange={setDrawnRunes}
+                onDrawComplete={handleDrawComplete}
+              />
+            </div>
+
+            {showDescriptions && (
+              <section ref={descriptionsRef} className="mt-20 text-left">
+                <h2 className="text-center font-serif text-3xl uppercase tracking-[0.18em] text-[#EFBB6F]">
+                  Interprétations
+                </h2>
+
+                <div className="mx-auto mt-6 max-w-md">
+                  <Separator />
+                </div>
+
+                <div className="mt-10 grid gap-6 md:grid-cols-3">
+                  {drawnRunes.map((rune) => (
+                    <article
+                      key={rune.position}
+                      className="rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/80 p-6 text-center backdrop-blur-sm"
+                    >
+                      <p className="text-xs uppercase tracking-[0.2em] text-[#EFBB6F]">
+                        {rune.position}
+                      </p>
+
+                      <div className="relative mx-auto mt-4 flex h-28 w-28 items-center justify-center">
+                        <img
+                          src="/images/pierre.png"
+                          alt={`Rune ${rune.nom}`}
+                          className="absolute inset-0 h-full w-full object-contain"
+                        />
+
+                        <span
+                          className={`relative z-10 text-5xl text-[#EFBB6F] drop-shadow ${
+                            rune.etat === "renversee" ? "rotate-180" : ""
+                          }`}
+                        >
+                          {rune.symbole}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 font-serif text-2xl text-white">
+                        {rune.nom}
+                      </h3>
+
+                      <p className="mt-2 text-xs uppercase tracking-[0.15em] text-white/45">
+                        {rune.etat}
+                      </p>
+
+                      <p className="mt-5 whitespace-pre-line text-left text-base leading-8 text-white/85">
+                        {rune.interpretation}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <div className="mt-12 flex justify-center">
               <AdminButtonGold
