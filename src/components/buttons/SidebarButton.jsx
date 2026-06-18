@@ -4,7 +4,7 @@ export default function SidebarButton({ to, icon, children }) {
   return (
     <NavLink
       to={to}
-      end={to === "/admin"}
+      end
       className={({ isActive }) =>
         `flex items-center gap-4 rounded-lg px-4 py-3 text-sm transition ${
           isActive

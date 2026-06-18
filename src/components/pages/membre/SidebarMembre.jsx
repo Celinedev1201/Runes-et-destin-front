@@ -1,32 +1,38 @@
 import { useNavigate } from "react-router";
-import ButtoGold from "../../../components/buttons/ButtonGold";
+
+import ButtonGold from "../../../components/buttons/ButtonGold";
 import SidebarButton from "../../../components/buttons/SidebarButton";
 import { logout } from "../../../services/AuthService";
 
-export default function Sidebar() {
+export default function SidebarMembre() {
   const navigate = useNavigate();
 
-  const handleLogout = () => {
+  function handleLogout() {
     logout();
     navigate("/connexion", { replace: true });
-  };
+  }
 
   return (
-    <aside className="sticky top-0 hidden h-100vh w-72 shrink-0 overflow-hidden border-r border-[#EFBB6F]/20 bg-[#050B18] px-5 py-6 lg:flex lg:flex-col">
-        <div className="mb-10">
-          <h3 className="uppercase text-[#EFBB6F]">dashboard</h3>
+    <aside className="sticky top-0 hidden h-screen w-72 shrink-0 overflow-hidden border-r border-[#EFBB6F]/20 bg-[#050B18] px-5 py-6 lg:flex lg:flex-col">
+      <div className="mb-10">
+        <h3 className="uppercase text-[#EFBB6F]">Dashboard</h3>
 
         <p className="mt-2 text-xs uppercase tracking-[0.25em] text-white/50">
-          Administration
+          Espace membre
         </p>
       </div>
 
-      <nav className="flex flex-col gap-2">
-        <SidebarButton to="/dashboard-admin" icon="▦">
-          Dashboard
+      <nav className="flex flex-1 flex-col gap-2">
+        <SidebarButton to="/dashboard-membre" icon="▦">
+          Mes tirages
+        </SidebarButton>
+
+        <SidebarButton to="/dashboard-membre/modifier-mot-de-passe" icon="🔑">
+          Mot de passe
         </SidebarButton>
       </nav>
-      <ButtoGold onClick={handleLogout}  text="Déconnexion"/>
+
+      <ButtonGold onClick={handleLogout} text="Déconnexion" />
     </aside>
   );
 }

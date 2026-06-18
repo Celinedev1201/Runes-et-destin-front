@@ -72,6 +72,13 @@ export async function authFetch(endpoint, options = {}) {
   }
 }
 
+export async function changePassword(passwordData) {
+  return await authFetch("/api/member/password", {
+    method: "PUT",
+    body: JSON.stringify(passwordData),
+  });
+}
+
 export function saveAuth(user, token) {
   localStorage.setItem("user", JSON.stringify(user));
   localStorage.setItem("token", token);

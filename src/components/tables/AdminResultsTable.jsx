@@ -20,61 +20,117 @@ export default function AdminResultsTable({ results, loading, onDelete }) {
   }
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/80">
-      <table className="w-full min-w-250 border-collapse text-left text-sm">
-        <thead>
-          <tr className="border-b border-[#EFBB6F]/20 text-[#EFBB6F]">
-            <th className="px-4 py-3 font-medium">Date</th>
-            <th className="px-4 py-3 font-medium">Membre</th>
-            <th className="px-4 py-3 font-medium">Tirage</th>
-            <th className="px-4 py-3 font-medium">Domaine</th>
-            <th className="px-4 py-3 font-medium">Type</th>
-            <th className="px-4 py-3 font-medium">Question</th>
-            <th className="px-4 py-3 text-right font-medium">Actions</th>
-          </tr>
-        </thead>
+    <>
+      <div className="space-y-4 md:hidden">
+        {results.map((result) => (
+          <article
+            key={result.id}
+            className="rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/80 p-4"
+          >
+            <p className="text-sm text-[#EFBB6F]">
+              {formatDate(result.created_at)}
+            </p>
 
-        <tbody>
-          {results.map((result) => (
-            <tr
-              key={result.id}
-              className="border-b border-white/10 text-white/80"
-            >
-              <td className="px-4 py-4">{formatDate(result.created_at)}</td>
+            <h3 className="mt-2 text-lg font-medium text-white">
+              {result.draw_name}
+            </h3>
 
-              <td className="px-4 py-4">
+            <p className="mt-2 text-sm text-white/70">
+              Membre :{" "}
+              <span className="text-white">
                 {result.user_firstname || "Anonyme"}
-              </td>
+              </span>
+            </p>
 
-              <td className="px-4 py-4">{result.draw_name}</td>
+            <p className="mt-2 text-sm text-white/70">
+              Domaine :{" "}
+              <span className="capitalize text-white">
+                {result.category_name}
+              </span>
+            </p>
 
-              <td className="px-4 py-4 capitalize">{result.category_name}</td>
+            <p className="mt-2 text-sm text-white/70">
+              Type :{" "}
+              <span className="capitalize text-white">{result.type}</span>
+            </p>
 
-              <td className="px-4 py-4 capitalize">{result.type}</td>
+            <p className="mt-2 text-sm text-white/70">
+              Question : {result.question || "Sans question"}
+            </p>
 
-              <td className="px-4 py-4">
-                {result.question || "Sans question"}
-              </td>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <AdminButtonGold
+                text="PDF"
+                onClick={() => downloadAdminResultPdf(result.id)}
+                className="px-4! py-2!"
+              />
 
-              <td className="px-4 py-4">
-                <div className="flex justify-end gap-3">
-                  <AdminButtonGold
-                    text="PDF"
-                    onClick={() => downloadAdminResultPdf(result.id)}
-                    className="px-4! py-2!"
-                  />
+              <AdminButtonBlue
+                text="Supprimer"
+                onClick={() => onDelete(result.id)}
+                className="px-4! py-2!"
+              />
+            </div>
+          </article>
+        ))}
+      </div>
 
-                  <AdminButtonBlue
-                    text="Supprimer"
-                    onClick={() => onDelete(result.id)}
-                    className="px-4! py-2!"
-                  />
-                </div>
-              </td>
+      <div className="hidden overflow-x-auto rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/80 md:block">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-[#EFBB6F]/20 text-[#EFBB6F]">
+              <th className="px-4 py-3 font-medium">Date</th>
+              <th className="px-4 py-3 font-medium">Membre</th>
+              <th className="px-4 py-3 font-medium">Tirage</th>
+              <th className="px-4 py-3 font-medium">Domaine</th>
+              <th className="px-4 py-3 font-medium">Type</th>
+              <th className="px-4 py-3 font-medium">Question</th>
+              <th className="px-4 py-3 text-right font-medium">Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+
+          <tbody>
+            {results.map((result) => (
+              <tr
+                key={result.id}
+                className="border-b border-white/10 text-white/80"
+              >
+                <td className="px-4 py-4">{formatDate(result.created_at)}</td>
+
+                <td className="px-4 py-4">
+                  {result.user_firstname || "Anonyme"}
+                </td>
+
+                <td className="px-4 py-4">{result.draw_name}</td>
+
+                <td className="px-4 py-4 capitalize">{result.category_name}</td>
+
+                <td className="px-4 py-4 capitalize">{result.type}</td>
+
+                <td className="px-4 py-4">
+                  {result.question || "Sans question"}
+                </td>
+
+                <td className="px-4 py-4">
+                  <div className="flex justify-end gap-3">
+                    <AdminButtonGold
+                      text="PDF"
+                      onClick={() => downloadAdminResultPdf(result.id)}
+                      className="px-4! py-2!"
+                    />
+
+                    <AdminButtonBlue
+                      text="Supprimer"
+                      onClick={() => onDelete(result.id)}
+                      className="px-4! py-2!"
+                    />
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }

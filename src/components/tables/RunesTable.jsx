@@ -35,16 +35,65 @@ export default function RunesTable({ onEdit, refreshTable }) {
     }
   }
 
+  function formatEtat(etat) {
+    return etat === "renversee" ? "Renversée" : "Droite";
+  }
+
   return (
-    <section className="mt-8 rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-6 shadow-xl">
-      <h2 className="mb-6 font-serif text-2xl text-[#EFBB6F]">
+    <section className="mt-8 min-w-0 rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-4 shadow-xl md:p-6">
+      <h2 className="mb-6 break-words font-serif text-2xl text-[#EFBB6F]">
         Liste des runes
       </h2>
 
       {message && <p className="mb-4 text-sm text-[#EFBB6F]">{message}</p>}
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left">
+      {runes.length === 0 && (
+        <p className="mt-4 text-white/50">Aucune rune enregistrée.</p>
+      )}
+
+      <div className="space-y-4 md:hidden">
+        {runes.map((rune) => (
+          <article
+            key={rune.id}
+            className="rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/80 p-4"
+          >
+            <div className="mb-3 flex items-center gap-4">
+              <span
+                className={`inline-block text-4xl ${
+                  rune.etat === "renversee" ? "rotate-180" : ""
+                }`}
+              >
+                {rune.symbole}
+              </span>
+
+              <div>
+                <h3 className="text-lg font-medium text-white">{rune.nom}</h3>
+
+                <p className="text-sm text-white/60">{rune.aettir}</p>
+              </div>
+            </div>
+
+            <p className="mb-4 text-sm text-white/70">
+              État : <span className="text-white">{formatEtat(rune.etat)}</span>
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <AdminButtonGold
+                text="Modifier"
+                onClick={() => onEdit(rune.id)}
+              />
+
+              <AdminButtonBlue
+                text="Supprimer"
+                onClick={() => handleDelete(rune.id)}
+              />
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full border-collapse text-left">
           <thead className="border-b border-white/10 text-white/60">
             <tr>
               <th className="px-4 py-3">Symbole</th>
@@ -72,9 +121,7 @@ export default function RunesTable({ onEdit, refreshTable }) {
 
                 <td className="px-4 py-4">{rune.aettir}</td>
 
-                <td className="px-4 py-4">
-                  {rune.etat === "renversee" ? "Renversée" : "Droite"}
-                </td>
+                <td className="px-4 py-4">{formatEtat(rune.etat)}</td>
 
                 <td className="px-4 py-4">
                   <div className="flex flex-wrap gap-3">
@@ -93,10 +140,6 @@ export default function RunesTable({ onEdit, refreshTable }) {
             ))}
           </tbody>
         </table>
-
-        {runes.length === 0 && (
-          <p className="mt-4 text-white/50">Aucune rune enregistrée.</p>
-        )}
       </div>
     </section>
   );

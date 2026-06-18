@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Sidebar from "../../components/pages/membre/SidebarMembre";
+
 import MemberResultsTable from "../../components/tables/MemberResultsTable";
 import {
   deleteMemberResult,
@@ -40,6 +40,7 @@ export default function DashboardMembre() {
       setResults((currentResults) =>
         currentResults.filter((result) => result.id !== id),
       );
+
       setMessage("Tirage supprimé avec succès.");
     } else {
       setMessage(response.message || "Erreur lors de la suppression.");
@@ -51,46 +52,40 @@ export default function DashboardMembre() {
   }, []);
 
   return (
-    <main className="min-h-screen pt-6 text-white">
-      <div className="flex min-h-screen pt-6">
-        <Sidebar />
+    <div className="min-w-0">
+      <div className="mb-8 min-w-0">
+        <h1 className="break-words font-serif text-3xl leading-tight text-white md:text-4xl">
+          Bienvenue, Membre <span className="text-[#EFBB6F]">✦</span>
+        </h1>
 
-        <section className="flex-1 px-6 py-8 lg:px-10">
-          <div className="mb-8">
-            <h1 className="font-serif text-3xl text-white md:text-4xl">
-              Bienvenue, Membre <span className="text-[#EFBB6F]">✦</span>
-            </h1>
-
-            <p className="mt-2 text-sm text-white/70">
-              Voici un aperçu de votre activité.
-            </p>
-          </div>
-
-          <section className="rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/70 p-6">
-            <div className="mb-6">
-              <h2 className="font-serif text-2xl text-[#EFBB6F]">
-                Historique de vos tirages
-              </h2>
-
-              <p className="mt-2 text-sm text-white/60">
-                Retrouvez ici vos tirages enregistrés.
-              </p>
-            </div>
-
-            {message && (
-              <p className="mb-4 rounded-xl border border-[#EFBB6F]/20 bg-black/20 px-4 py-3 text-sm text-white/80">
-                {message}
-              </p>
-            )}
-
-            <MemberResultsTable
-              results={results}
-              loading={loading}
-              onDelete={handleDelete}
-            />
-          </section>
-        </section>
+        <p className="mt-2 text-sm text-white/70">
+          Voici un aperçu de votre activité.
+        </p>
       </div>
-    </main>
+
+      <section className="min-w-0 overflow-hidden rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/70 p-4 md:p-6">
+        <div className="mb-6 min-w-0">
+          <h2 className="break-words font-serif text-3xl leading-tight text-[#EFBB6F] md:text-2xl">
+            Historique de vos tirages
+          </h2>
+
+          <p className="mt-2 text-sm text-white/60">
+            Retrouvez ici vos tirages enregistrés.
+          </p>
+        </div>
+
+        {message && (
+          <p className="mb-4 rounded-xl border border-[#EFBB6F]/20 bg-black/20 px-4 py-3 text-sm text-white/80">
+            {message}
+          </p>
+        )}
+
+        <MemberResultsTable
+          results={results}
+          loading={loading}
+          onDelete={handleDelete}
+        />
+      </section>
+    </div>
   );
 }

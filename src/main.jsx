@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import "./index.css";
 
 import PublicLayout from "./layouts/PublicLayout";
+import MemberLayout from "./layouts/MemberLayout";
 import AdminLayout from "./layouts/AdminLayout";
 
 import GuestRoute from "./components/routes/GuestRoute";
@@ -26,6 +27,7 @@ import TirageDuJour from "./pages/public/TirageDuJour";
 import TirageGratuit from "./pages/membres/TirageGratuit";
 import TiragesPremium from "./pages/membres/TiragesPremium";
 import DashboardMembre from "./pages/membres/DashboardMembre";
+import ChangePasswordPage from "./pages/membres/ChangePasswordPage";
 
 import DashboardAdmin from "./pages/admin/DashboardAdmin";
 import UsersAdmin from "./components/tables/UsersAdmin";
@@ -90,14 +92,20 @@ createRoot(document.getElementById("root")).render(
               </ProtectedRoute>
             }
           />
+        </Route>
 
+        <Route
+          path="/dashboard-membre"
+          element={
+            <ProtectedRoute role="member">
+              <MemberLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<DashboardMembre />} />
           <Route
-            path="dashboard-membre"
-            element={
-              <ProtectedRoute role="member">
-                <DashboardMembre />
-              </ProtectedRoute>
-            }
+            path="modifier-mot-de-passe"
+            element={<ChangePasswordPage />}
           />
         </Route>
 
