@@ -41,7 +41,7 @@ export default function RunesTable({ onEdit, refreshTable }) {
 
   return (
     <section className="mt-8 min-w-0 rounded-2xl border border-[#EFBB6F]/20 bg-[#050B18]/80 p-4 shadow-xl md:p-6">
-      <h2 className="mb-6 break-words font-serif text-2xl text-[#EFBB6F]">
+      <h2 className="mb-6 wrap-break-word font-serif text-2xl text-[#EFBB6F]">
         Liste des runes
       </h2>
 

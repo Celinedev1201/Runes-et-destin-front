@@ -54,7 +54,7 @@ export default function DashboardMembre() {
   return (
     <div className="min-w-0">
       <div className="mb-8 min-w-0">
-        <h1 className="break-words font-serif text-3xl leading-tight text-white md:text-4xl">
+        <h1 className="wrap-break-word font-serif text-3xl leading-tight text-white md:text-4xl">
           Bienvenue, Membre <span className="text-[#EFBB6F]">✦</span>
         </h1>
 
@@ -65,7 +65,7 @@ export default function DashboardMembre() {
 
       <section className="min-w-0 overflow-hidden rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/70 p-4 md:p-6">
         <div className="mb-6 min-w-0">
-          <h2 className="break-words font-serif text-3xl leading-tight text-[#EFBB6F] md:text-2xl">
+          <h2 className="wrap-break-word font-serif text-3xl leading-tight text-[#EFBB6F] md:text-2xl">
             Historique de vos tirages
           </h2>
 
