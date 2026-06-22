@@ -79,6 +79,12 @@ export async function changePassword(passwordData) {
   });
 }
 
+export async function requestAccountDeletion() {
+  return await authFetch("/api/member/account/delete-request", {
+    method: "POST",
+  });
+}
+
 export function saveAuth(user, token) {
   localStorage.setItem("user", JSON.stringify(user));
   localStorage.setItem("token", token);
@@ -87,6 +93,7 @@ export function saveAuth(user, token) {
 export function getUser() {
   try {
     const user = localStorage.getItem("user");
+
     return user ? JSON.parse(user) : null;
   } catch {
     return null;

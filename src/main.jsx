@@ -9,7 +9,9 @@ import AdminLayout from "./layouts/AdminLayout";
 
 import GuestRoute from "./components/routes/GuestRoute";
 import ProtectedRoute from "./components/routes/ProtectedRoute";
+
 import VerificationEmail from "./pages/public/VerificationEmail";
+import ConfirmDeleteAccount from "./pages/public/ConfirmDeleteAccount";
 
 import Accueil from "./pages/public/Accueil";
 import TestApi from "./pages/public/TestApi";
@@ -28,6 +30,7 @@ import TirageGratuit from "./pages/membres/TirageGratuit";
 import TiragesPremium from "./pages/membres/TiragesPremium";
 import DashboardMembre from "./pages/membres/DashboardMembre";
 import ChangePasswordPage from "./pages/membres/ChangePasswordPage";
+import DeleteAccountPage from "./pages/membres/DeleteAccountPage";
 
 import DashboardAdmin from "./pages/admin/DashboardAdmin";
 import UsersAdmin from "./components/tables/UsersAdmin";
@@ -50,11 +53,21 @@ createRoot(document.getElementById("root")).render(
             element={<VerificationEmail />}
           />
 
+          <Route
+            path="confirmation-suppression-compte/:token"
+            element={<ConfirmDeleteAccount />}
+          />
+
           <Route path="mot-de-passe-oublie" element={<MotDePasseOublie />} />
+
           <Route path="reset-password/:token" element={<ResetPassword />} />
+
           <Route path="glossaire-des-runes" element={<GlossaireDesRunes />} />
+
           <Route path="glossaire-des-runes/:id" element={<RuneDetails />} />
+
           <Route path="a-propos" element={<APropos />} />
+
           <Route path="panier" element={<Panier />} />
 
           <Route
@@ -103,10 +116,13 @@ createRoot(document.getElementById("root")).render(
           }
         >
           <Route index element={<DashboardMembre />} />
+
           <Route
             path="modifier-mot-de-passe"
             element={<ChangePasswordPage />}
           />
+
+          <Route path="supprimer-compte" element={<DeleteAccountPage />} />
         </Route>
 
         <Route
@@ -118,8 +134,11 @@ createRoot(document.getElementById("root")).render(
           }
         >
           <Route index element={<DashboardAdmin />} />
+
           <Route path="users" element={<UsersAdmin />} />
+
           <Route path="runes" element={<RunesManagement />} />
+
           <Route path="tirages" element={<DrawAdmin />} />
         </Route>
       </Routes>

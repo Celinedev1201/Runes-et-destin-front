@@ -39,6 +39,19 @@ export default function MemberMobileFooter() {
           Mot de passe
         </NavLink>
 
+        <NavLink
+          to="/dashboard-membre/supprimer-compte"
+          className={({ isActive }) =>
+            `rounded-lg px-3 py-2 text-sm whitespace-nowrap transition ${
+              isActive
+                ? "border border-[#EFBB6F]/40 bg-[#EFBB6F]/15 text-[#EFBB6F]"
+                : "text-white/80 hover:text-[#EFBB6F]"
+            }`
+          }
+        >
+          Supprimer
+        </NavLink>
+
         <button
           type="button"
           onClick={handleLogout}

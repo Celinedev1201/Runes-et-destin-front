@@ -30,6 +30,10 @@ export default function SidebarMembre() {
         <SidebarButton to="/dashboard-membre/modifier-mot-de-passe" icon="🔑">
           Mot de passe
         </SidebarButton>
+
+        <SidebarButton to="/dashboard-membre/supprimer-compte" icon="🗑️">
+          Supprimer mon compte
+        </SidebarButton>
       </nav>
 
       <ButtonGold onClick={handleLogout} text="Déconnexion" />
