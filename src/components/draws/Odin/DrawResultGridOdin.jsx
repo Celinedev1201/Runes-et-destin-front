@@ -6,7 +6,7 @@ export default function DrawResultGridOdin({ drawnRunes }) {
           key={rune.position}
           className="rounded-2xl border border-[#EFBB6F]/20 bg-[#070F24]/80 p-4 text-center backdrop-blur-sm sm:p-6"
         >
-          <p className="break-words text-[11px] uppercase tracking-[0.08em] text-[#EFBB6F] sm:text-xs sm:tracking-[0.2em]">
+          <p className="wrap-break-word text-[11px] uppercase tracking-[0.08em] text-[#EFBB6F] sm:text-xs sm:tracking-[0.2em]">
             {rune.position}
           </p>
 
@@ -26,11 +26,11 @@ export default function DrawResultGridOdin({ drawnRunes }) {
             </span>
           </div>
 
-          <h3 className="mt-4 break-words font-serif text-xl text-white sm:text-2xl">
+          <h3 className="mt-4 wrap-break-word font-serif text-xl text-white sm:text-2xl">
             {rune.nom}
           </h3>
 
-          <p className="mt-2 text-[11px] uppercase tracking-[0.1em] text-white/45 sm:text-xs sm:tracking-[0.15em]">
+          <p className="mt-2 text-[11px] uppercase tracking-widest text-white/45 sm:text-xs sm:tracking-[0.15em]">
             {rune.etat}
           </p>
 
