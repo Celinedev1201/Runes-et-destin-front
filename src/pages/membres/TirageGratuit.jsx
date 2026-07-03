@@ -5,7 +5,7 @@ import DrawAnimation from "../../components/draws/DrawAnimation";
 import AdminButtonGold from "../../components/buttons/AdminButtonGold";
 import { createNornesDraw } from "../../services/DrawService";
 import { Helmet } from "react-helmet-async";
-import fondNornes from "../../assets/optimized/fond_nornes.jpg";
+import fondNornes from "../../assets/optimized/fond_nornes-1600w.jpg";
 
 export default function TirageGratuit() {
   const [question, setQuestion] = useState("");

@@ -5,7 +5,7 @@ import RuneHeader from "../../components/glossaire/RuneHeader";
 import RuneDescription from "../../components/glossaire/RuneDescription";
 import RuneAccordion from "../../components/glossaire/RuneAccordion";
 import { Helmet } from "react-helmet-async";
-import fondGlossaire from "../../assets/optimized/fond_glossaire.jpg";
+import fondGlossaire from "../../assets/optimized/fond_glossaire-1600w.jpg";
 
 export default function RuneDetails() {
   const { id } = useParams();

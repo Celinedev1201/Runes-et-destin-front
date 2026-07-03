@@ -2,7 +2,7 @@ import HomeVideo from "../../components/pages/home/HomeVideo";
 import HomeHero from "../../components/pages/home/HomeHero";
 import HomeCards from "../../components/pages/home/HomeCards";
 import { Helmet } from "react-helmet-async";
-import heroMobileImage from "../../assets/optimized/image_mobile.jpg";
+import heroMobileImage from "../../assets/optimized/image_mobile-900w.jpg";
 
 export default function Accueil() {
   return (

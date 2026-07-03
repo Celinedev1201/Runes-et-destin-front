@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { getDailyDraw } from "../../services/DailyDrawService";
 import Separator from "../../components/deco/Separator";
 import { Helmet } from "react-helmet-async";
-import fondGlossaire from "../../assets/optimized/fond_glossaire.jpg";
+import fondGlossaire from "../../assets/optimized/fond_glossaire-1600w.jpg";
 
 export default function TirageDuJour() {
   const [dailyDraw, setDailyDraw] = useState(null);

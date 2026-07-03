@@ -6,7 +6,7 @@ import AdminButtonGold from "../../components/buttons/AdminButtonGold";
 import DrawResultGridOdin from "../../components/draws/odin/DrawResultGridOdin";
 import { createOdinDraw } from "../../services/DrawService";
 import { Helmet } from "react-helmet-async";
-import fondNornes from "../../assets/optimized/fond_nornes.jpg";
+import fondNornes from "../../assets/optimized/fond_nornes-1600w.jpg";
 
 export default function TiragesPremium() {
   const [question, setQuestion] = useState("");

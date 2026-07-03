@@ -1,4 +1,4 @@
-import fondPanier from "../../assets/optimized/fond_panier.jpg";
+import fondPanier from "../../assets/optimized/fond_panier-1600w.jpg";
 
 export default function Panier() {
   return (

@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import fondAPropos from "../../assets/optimized/fond_Apropos.jpg";
+import fondAPropos from "../../assets/optimized/fond_Apropos-1600w.jpg";
 export default function APropos() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#070F24] pt-24">

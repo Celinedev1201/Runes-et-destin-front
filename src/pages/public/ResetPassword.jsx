@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useParams } from "react-router";
 import { resetPassword } from "../../services/PasswordResetService";
 import { Helmet } from "react-helmet-async";
-import fondConnexion from "../../assets/optimized/fond_connexion.jpg";
+import fondConnexion from "../../assets/optimized/fond_connexion-1600w.jpg";
 
 export default function ResetPassword() {
   const { token } = useParams();

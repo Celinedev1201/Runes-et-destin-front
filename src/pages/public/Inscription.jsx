@@ -1,6 +1,6 @@
 import RegisterForm from "../../components/forms/RegisterForm";
 import { Helmet } from "react-helmet-async";
-import fondInscription from "../../assets/optimized/fond_inscription.jpg";
+import fondInscription from "../../assets/optimized/fond_inscription-1600w.jpg";
 export default function Inscription() {
   return (
     <>
