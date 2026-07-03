@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import heroVideo from "../../../assets/critical/video_site.mp4";
 
 export default function HomeVideo() {
   const [isDesktop, setIsDesktop] = useState(() => {
@@ -39,7 +40,7 @@ export default function HomeVideo() {
         preload="metadata"
         className="h-full w-full object-cover object-top"
       >
-        <source src="../../../videos/video_site.mp4" type="video/mp4" />
+        <source src={heroVideo} type="video/mp4" />
       </video>
     </div>
   );

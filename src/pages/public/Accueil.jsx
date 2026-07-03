@@ -2,6 +2,7 @@ import HomeVideo from "../../components/pages/home/HomeVideo";
 import HomeHero from "../../components/pages/home/HomeHero";
 import HomeCards from "../../components/pages/home/HomeCards";
 import { Helmet } from "react-helmet-async";
+import heroMobileImage from "../../assets/critical/image_mobile.png";
 
 export default function Accueil() {
   return (
@@ -16,7 +17,7 @@ export default function Accueil() {
         <link
           rel="preload"
           as="image"
-          href="/images/image_mobile.png"
+          href={heroMobileImage}
           media="(max-width: 1023px)"
         />
       </Helmet>
@@ -34,7 +35,7 @@ export default function Accueil() {
             {/* Image mobile et tablette */}
             <div className="absolute inset-0 lg:hidden">
               <img
-                src="/images/image_mobile.png"
+                src={heroMobileImage}
                 alt=""
                 aria-hidden="true"
                 width="1536"

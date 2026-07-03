@@ -1,8 +1,10 @@
+import logoRunes from "../../assets/critical/logo_runes.svg";
+
 export default function LogoImg() {
   return (
     <div>
       <img
-        src="/images/logo_runes.svg"
+        src={logoRunes}
         alt="Logo Runes"
         width="40"
         height="40"

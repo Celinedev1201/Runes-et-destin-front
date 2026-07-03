@@ -1,8 +1,10 @@
+import logoRunes from "../../assets/critical/logo_runes.svg";
+
 export default function LogoText() {
   return (
     <div className="flex items-center gap-3">
       <img
-        src="/images/logo_runes.svg"
+        src={logoRunes}
         alt="Logo Runes"
         width="56"
         height="56"
