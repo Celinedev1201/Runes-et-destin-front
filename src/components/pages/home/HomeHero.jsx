@@ -1,7 +1,5 @@
 import { Link } from "react-router";
 
-import ButtonGold from "../../buttons/ButtonGold";
-import ButtonBlue from "../../buttons/ButtonBlue";
 import CardDrawDaily from "../../deco/CardDrawDaily";
 import Separator from "../../deco/Separator";
 
@@ -21,13 +19,38 @@ export default function HomeHero() {
           Les runes murmurent ce que l’avenir cherche à vous révéler.
         </p>
 
-        <div className="mt-6 flex flex-col gap-4 sm:flex-row">
-          <Link to={membre ? "/tirage-gratuit" : "/connexion"}>
-            <ButtonGold text="Faire un tirage gratuit" />
+        <div className="mt-6 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
+          <Link
+            to={membre ? "/tirage-gratuit" : "/connexion"}
+            className="
+              inline-flex min-h-12 min-w-12 items-center justify-center
+              rounded-[15px] border border-[#CF9752]
+              bg-[linear-gradient(to_right,#FBCC8D,#D2A167)]
+              px-6 py-3 font-medium text-[#070F24]
+              transition-all duration-200
+              hover:bg-[linear-gradient(to_right,#FFFFFF,#F6F0E8)]
+              focus-visible:outline-none focus-visible:ring-2
+              focus-visible:ring-[#EFBB6F] focus-visible:ring-offset-2
+              focus-visible:ring-offset-[#070F24]
+            "
+          >
+            Faire un tirage gratuit
           </Link>
 
-          <Link to="/glossaire-des-runes">
-            <ButtonBlue text="Découvrir les runes" />
+          <Link
+            to="/glossaire-des-runes"
+            className="
+              inline-flex min-h-12 min-w-12 items-center justify-center
+              rounded-[15px] border border-[#CF9752]
+              bg-[#070F24] px-6 py-3 font-medium text-white
+              transition-all duration-200
+              hover:bg-white hover:text-[#070F24]
+              focus-visible:outline-none focus-visible:ring-2
+              focus-visible:ring-[#EFBB6F] focus-visible:ring-offset-2
+              focus-visible:ring-offset-[#070F24]
+            "
+          >
+            Découvrir les runes
           </Link>
         </div>
 

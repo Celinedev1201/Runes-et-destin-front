@@ -1,11 +1,35 @@
+import { useEffect, useState } from "react";
+
 export default function HomeVideo() {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+
+    const updateDisplay = () => {
+      setIsDesktop(mediaQuery.matches);
+    };
+
+    updateDisplay();
+    mediaQuery.addEventListener("change", updateDisplay);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateDisplay);
+    };
+  }, []);
+
+  if (!isDesktop) {
+    return null;
+  }
+
   return (
-    <div className="absolute inset-0 hidden lg:block">
+    <div className="absolute inset-0">
       <video
         autoPlay
         muted
         loop
         playsInline
+        preload="metadata"
         className="h-full w-full object-cover object-top"
       >
         <source src="../../../videos/video_site.mp4" type="video/mp4" />
