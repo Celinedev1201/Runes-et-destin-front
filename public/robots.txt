@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+
 Disallow: /dashboard-membre
 Disallow: /admin
 Disallow: /panier
