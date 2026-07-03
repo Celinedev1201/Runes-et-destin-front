@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard-membre
+Disallow: /admin
+Disallow: /panier
+Disallow: /test-api
+Disallow: /test-protected
+Disallow: /inscription
+Disallow: /connexion
+
+Sitemap: https://runes.esotheos.fr/sitemap.xml
