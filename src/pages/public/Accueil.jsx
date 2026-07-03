@@ -5,26 +5,46 @@ import { Helmet } from "react-helmet-async";
 
 export default function Accueil() {
   return (
-    <section className="relative w-full min-h-screen overflow-hidden bg-[#070F24]">
+    <section className="relative min-h-screen w-full overflow-hidden bg-[#070F24]">
       <Helmet>
         <title>Accueil - Runes et Destin</title>
+
         <meta
           name="description"
           content="Découvrez la sagesse des runes nordiques à travers des tirages en ligne, des interprétations détaillées et une guidance symbolique personnalisée."
         />
       </Helmet>
 
+      {/* Vidéo uniquement sur ordinateur */}
       <HomeVideo />
 
-      <div className="absolute inset-0 bg-[#070F24]/35"></div>
+      {/* Filtre sur la vidéo ordinateur */}
+      <div className="absolute inset-0 hidden bg-[#070F24]/35 lg:block" />
 
       <div className="relative z-10 flex min-h-screen flex-col">
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-6 pt-28 pb-8 lg:px-0 lg:pt-30">
-          <HomeHero />
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-6 pb-8 lg:px-0 lg:pt-30">
+          {/* Zone HomeHero mobile et tablette */}
+          <div className="relative -mx-6 overflow-hidden px-6 pt-28 lg:mx-0 lg:overflow-visible lg:px-0 lg:pt-0">
+            {/* Image mobile et tablette */}
+            <div className="absolute inset-0 lg:hidden">
+              <img
+                src="../../../images/image_mobile.png"
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-cover object-[68%_center] md:object-[62%_center]"
+              />
+
+              <div className="absolute inset-0 bg-[#070F24]/25" />
+            </div>
+
+            {/* Contenu du Hero */}
+            <div className="relative z-10">
+              <HomeHero />
+            </div>
+          </div>
+
           <HomeCards />
         </div>
-
-        <div className="w-full"></div>
       </div>
     </section>
   );
