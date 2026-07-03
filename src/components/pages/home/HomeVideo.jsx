@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 
 export default function HomeVideo() {
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() => {
+    if (typeof window === "undefined") {
+      return false;
+    }
+
+    return window.matchMedia("(min-width: 1024px)").matches;
+  });
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 1024px)");
@@ -26,6 +32,7 @@ export default function HomeVideo() {
     <div className="absolute inset-0">
       <video
         autoPlay
+        aria-hidden="true"
         muted
         loop
         playsInline

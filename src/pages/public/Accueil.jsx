@@ -13,6 +13,12 @@ export default function Accueil() {
           name="description"
           content="Découvrez la sagesse des runes nordiques à travers des tirages en ligne, des interprétations détaillées et une guidance symbolique personnalisée."
         />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/image_mobile.png"
+          media="(max-width: 1023px)"
+        />
       </Helmet>
 
       {/* Vidéo uniquement sur ordinateur */}
@@ -28,9 +34,14 @@ export default function Accueil() {
             {/* Image mobile et tablette */}
             <div className="absolute inset-0 lg:hidden">
               <img
-                src="../../../images/image_mobile.png"
+                src="/images/image_mobile.png"
                 alt=""
                 aria-hidden="true"
+                width="1536"
+                height="2400"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="h-full w-full object-cover object-[68%_center] md:object-[62%_center]"
               />
 
