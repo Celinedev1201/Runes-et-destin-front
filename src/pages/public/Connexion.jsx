@@ -2,6 +2,7 @@ import LoginForm from "../../components/forms/LoginForm";
 import useLogin from "../../hooks/UseLogin";
 import { Helmet } from "react-helmet-async";
 import fondConnexion from "../../assets/optimized/fond_connexion-1600w.jpg";
+import ResponsiveBackgroundImage from "../../components/deco/ResponsiveBackgroundImage";
 
 export default function Connexion() {
   const login = useLogin();
@@ -16,8 +17,9 @@ export default function Connexion() {
         />
       </Helmet>
       <div className="absolute inset-0">
-        <img
-          src={fondConnexion}
+        <ResponsiveBackgroundImage
+          mobileSrc="/assets/fond_connexion-900w.jpg"
+          desktopSrc={fondConnexion}
           alt="Connexion"
           className="h-full w-full object-cover object-center"
         />

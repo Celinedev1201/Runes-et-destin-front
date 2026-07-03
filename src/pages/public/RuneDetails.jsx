@@ -6,6 +6,7 @@ import RuneDescription from "../../components/glossaire/RuneDescription";
 import RuneAccordion from "../../components/glossaire/RuneAccordion";
 import { Helmet } from "react-helmet-async";
 import fondGlossaire from "../../assets/optimized/fond_glossaire-1600w.jpg";
+import ResponsiveBackgroundImage from "../../components/deco/ResponsiveBackgroundImage";
 
 export default function RuneDetails() {
   const { id } = useParams();
@@ -57,8 +58,9 @@ export default function RuneDetails() {
   return (
     <main className="relative min-h-screen overflow-x-hidden">
       <div className="fixed inset-0">
-        <img
-          src={fondGlossaire}
+        <ResponsiveBackgroundImage
+          mobileSrc="/assets/fond_glossaire-900w.jpg"
+          desktopSrc={fondGlossaire}
           alt="Rune"
           className="h-full w-full object-cover object-top"
         />

@@ -7,6 +7,7 @@ import DrawResultGridOdin from "../../components/draws/odin/DrawResultGridOdin";
 import { createOdinDraw } from "../../services/DrawService";
 import { Helmet } from "react-helmet-async";
 import fondNornes from "../../assets/optimized/fond_nornes-1600w.jpg";
+import ResponsiveBackgroundImage from "../../components/deco/ResponsiveBackgroundImage";
 
 export default function TiragesPremium() {
   const [question, setQuestion] = useState("");
@@ -85,8 +86,9 @@ export default function TiragesPremium() {
         />
       </Helmet>
       <div className="fixed inset-0">
-        <img
-          src={fondNornes}
+        <ResponsiveBackgroundImage
+          mobileSrc="/assets/fond_nornes-900w.jpg"
+          desktopSrc={fondNornes}
           alt="Fond du Cercle d'Odin"
           className="h-full w-full object-cover object-center"
         />

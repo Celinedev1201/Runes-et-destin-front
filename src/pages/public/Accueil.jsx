@@ -2,7 +2,8 @@ import HomeVideo from "../../components/pages/home/HomeVideo";
 import HomeHero from "../../components/pages/home/HomeHero";
 import HomeCards from "../../components/pages/home/HomeCards";
 import { Helmet } from "react-helmet-async";
-import heroMobileImage from "../../assets/optimized/image_mobile-900w.jpg";
+import heroMobileImage600 from "../../assets/optimized/image_mobile-600w.jpg";
+import heroMobileImage900 from "../../assets/optimized/image_mobile-900w.jpg";
 
 export default function Accueil() {
   return (
@@ -17,7 +18,10 @@ export default function Accueil() {
         <link
           rel="preload"
           as="image"
-          href={heroMobileImage}
+          href={heroMobileImage600}
+          imagesrcSet={`${heroMobileImage600} 600w, ${heroMobileImage900} 900w`}
+          imagesizes="100vw"
+          fetchPriority="high"
           media="(max-width: 1023px)"
         />
       </Helmet>
@@ -35,11 +39,13 @@ export default function Accueil() {
             {/* Image mobile et tablette */}
             <div className="absolute inset-0 lg:hidden">
               <img
-                src={heroMobileImage}
+                src={heroMobileImage600}
+                srcSet={`${heroMobileImage600} 600w, ${heroMobileImage900} 900w`}
+                sizes="100vw"
                 alt=""
                 aria-hidden="true"
-                width="1536"
-                height="2400"
+                width="600"
+                height="400"
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"

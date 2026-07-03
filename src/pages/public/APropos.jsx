@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import fondAPropos from "../../assets/optimized/fond_Apropos-1600w.jpg";
+import ResponsiveBackgroundImage from "../../components/deco/ResponsiveBackgroundImage";
 export default function APropos() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#070F24] pt-24">
@@ -10,11 +11,14 @@ export default function APropos() {
           content="Découvrez EVA, l’association derrière Runes et Destin, sa mission, ses valeurs et son approche symbolique des runes nordiques."
         />
       </Helmet>
-      <img
-        src={fondAPropos}
-        alt="Fond à propos"
-        className="absolute inset-0 h-full w-full object-cover object-center"
-      />
+      <div className="absolute inset-0">
+        <ResponsiveBackgroundImage
+          mobileSrc="/assets/fond_Apropos-900w.jpg"
+          desktopSrc={fondAPropos}
+          alt="Fond à propos"
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
 
       <div className="absolute inset-0 bg-[#070F24]/50" />
 

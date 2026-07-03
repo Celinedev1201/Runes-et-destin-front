@@ -6,6 +6,7 @@ import AdminButtonGold from "../../components/buttons/AdminButtonGold";
 import { createNornesDraw } from "../../services/DrawService";
 import { Helmet } from "react-helmet-async";
 import fondNornes from "../../assets/optimized/fond_nornes-1600w.jpg";
+import ResponsiveBackgroundImage from "../../components/deco/ResponsiveBackgroundImage";
 
 export default function TirageGratuit() {
   const [question, setQuestion] = useState("");
@@ -82,8 +83,9 @@ export default function TirageGratuit() {
         />
       </Helmet>
       <div className="fixed inset-0">
-        <img
-          src={fondNornes}
+        <ResponsiveBackgroundImage
+          mobileSrc="/assets/fond_nornes-900w.jpg"
+          desktopSrc={fondNornes}
           alt="Fond du tirage des Nornes"
           className="h-full w-full object-cover object-center"
         />

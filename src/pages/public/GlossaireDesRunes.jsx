@@ -4,6 +4,7 @@ import GlossaireFilters from "../../components/glossaire/GlossaireFilters";
 import RuneCard from "../../components/glossaire/RuneCard";
 import { Helmet } from "react-helmet-async";
 import fondGlossaire from "../../assets/optimized/fond_glossaire-1600w.jpg";
+import ResponsiveBackgroundImage from "../../components/deco/ResponsiveBackgroundImage";
 
 const runesPerPage = 9;
 
@@ -102,8 +103,9 @@ export default function GlossaireDesRunes() {
         />
       </Helmet>
       <div className="fixed inset-0">
-        <img
-          src={fondGlossaire}
+        <ResponsiveBackgroundImage
+          mobileSrc="/assets/fond_glossaire-900w.jpg"
+          desktopSrc={fondGlossaire}
           alt="Glossaire des runes"
           className="h-full w-full object-cover object-top"
         />

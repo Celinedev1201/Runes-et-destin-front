@@ -4,6 +4,7 @@ import { getDailyDraw } from "../../services/DailyDrawService";
 import Separator from "../../components/deco/Separator";
 import { Helmet } from "react-helmet-async";
 import fondGlossaire from "../../assets/optimized/fond_glossaire-1600w.jpg";
+import ResponsiveBackgroundImage from "../../components/deco/ResponsiveBackgroundImage";
 
 export default function TirageDuJour() {
   const [dailyDraw, setDailyDraw] = useState(null);
@@ -49,8 +50,9 @@ export default function TirageDuJour() {
         />
       </Helmet>
       <div className="fixed inset-0">
-        <img
-          src={fondGlossaire}
+        <ResponsiveBackgroundImage
+          mobileSrc="/assets/fond_glossaire-900w.jpg"
+          desktopSrc={fondGlossaire}
           alt="Tirage du jour"
           className="h-full w-full object-cover object-top"
         />
