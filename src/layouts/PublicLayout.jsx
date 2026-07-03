@@ -7,7 +7,7 @@ export default function PublicLayout() {
     <div className="flex min-h-screen flex-col bg-[#070F24]">
       <Navbar />
 
-      <main className="flex-1">
+      <main id="contenu-principal" tabIndex="-1" className="flex-1">
         <Outlet />
       </main>
 

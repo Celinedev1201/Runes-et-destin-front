@@ -2,26 +2,30 @@ import { Link } from "react-router";
 
 const membre = false;
 
-export default function ButtonsNav({ openMenu, setOpenMenu }) {
+export default function ButtonsNav({ menuId, openMenu, setOpenMenu }) {
   return (
     <>
       {/* NAVIGATION Mobile Tablette */}
-      <nav className="lg:hidden flex items-center gap-3">
+      <div className="flex items-center gap-3 lg:hidden">
         {/* COMPTE */}
-        <Link to={membre ? "/dashboard-membre" : "/connexion"}>
-          <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F] transition-colors hover:border-white hover:text-white active:border-[#CF9752] active:text-[#CF9752]">
-            <svg
-              height="20"
-              width="20"
-              viewBox="0 0 344 384"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M170.5 192q-35.5 0-60.5-25t-25-60.5T110 46t60.5-25T231 46t25 60.5t-25 60.5t-60.5 25zm0 43q31.5 0 69.5 9t69.5 29.5T341 320v43H0v-43q0-26 31.5-46.5T101 244t69.5-9z"
-                fill="currentColor"
-              />
-            </svg>
-          </button>
+        <Link
+          to={membre ? "/dashboard-membre" : "/connexion"}
+          aria-label={membre ? "Mon espace membre" : "Se connecter"}
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EFBB6F] text-[#EFBB6F] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:border-[#CF9752] active:text-[#CF9752]"
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            height="20"
+            width="20"
+            viewBox="0 0 344 384"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M170.5 192q-35.5 0-60.5-25t-25-60.5T110 46t60.5-25T231 46t25 60.5t-25 60.5t-60.5 25zm0 43q31.5 0 69.5 9t69.5 29.5T341 320v43H0v-43q0-26 31.5-46.5T101 244t69.5-9z"
+              fill="currentColor"
+            />
+          </svg>
         </Link>
 
         {/*
@@ -48,9 +52,14 @@ export default function ButtonsNav({ openMenu, setOpenMenu }) {
         <button
           type="button"
           onClick={() => setOpenMenu(!openMenu)}
-          className="flex h-9 w-9 items-center justify-center rounded-md border border-[#EFBB6F] text-[#EFBB6F] transition-colors hover:border-white hover:text-white active:border-[#CF9752] active:text-[#CF9752]"
+          aria-controls={menuId}
+          aria-expanded={openMenu}
+          aria-label={openMenu ? "Fermer le menu principal" : "Ouvrir le menu principal"}
+          className="flex h-9 w-9 items-center justify-center rounded-md border border-[#EFBB6F] text-[#EFBB6F] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:border-[#CF9752] active:text-[#CF9752]"
         >
           <svg
+            aria-hidden="true"
+            focusable="false"
             height="20"
             width="20"
             viewBox="0 0 24 24"
@@ -62,7 +71,7 @@ export default function ButtonsNav({ openMenu, setOpenMenu }) {
             />
           </svg>
         </button>
-      </nav>
+      </div>
     </>
   );
 }

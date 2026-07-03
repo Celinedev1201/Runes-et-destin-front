@@ -9,7 +9,7 @@ export default function MemberLayout() {
     <div className="flex min-h-screen flex-col bg-[#070F24]">
       <Navbar />
 
-      <main className="flex flex-1 pt-16 pb-20 text-white lg:pb-0">
+      <main id="contenu-principal" tabIndex="-1" className="flex flex-1 pt-16 pb-20 text-white lg:pb-0">
         <SidebarMembre />
 
         <section className="flex-1 px-6 py-8 lg:px-10">

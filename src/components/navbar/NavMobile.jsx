@@ -6,15 +6,23 @@ import MenuNav from "./MenuNav";
 
 export default function NavMobile() {
   const [openMenu, setOpenMenu] = useState(false);
+  const menuId = "navigation-mobile";
 
   return (
     <div className="relative z-50 mx-auto flex h-13 w-full items-center justify-between bg-[#070F24] px-4 lg:hidden">
       <LogoImg />
 
-      <ButtonsNavMobile openMenu={openMenu} setOpenMenu={setOpenMenu} />
+      <ButtonsNavMobile
+        menuId={menuId}
+        openMenu={openMenu}
+        setOpenMenu={setOpenMenu}
+      />
 
       {openMenu && (
-        <div className="absolute top-full right-0 z-50 h-screen w-full bg-[#070F24]/95 px-6 py-10">
+        <div
+          id={menuId}
+          className="absolute top-full right-0 z-50 h-screen w-full bg-[#070F24]/95 px-6 py-10"
+        >
           <MenuNav closeMenu={() => setOpenMenu(false)} />
         </div>
       )}
