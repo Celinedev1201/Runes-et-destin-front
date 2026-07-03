@@ -1,6 +1,14 @@
+import { Helmet } from "react-helmet-async";
 export default function APropos() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#070F24] pt-24">
+      <Helmet>
+        <title>À propos - Runes et Destin</title>
+        <meta
+          name="description"
+          content="Découvrez EVA, l’association derrière Runes et Destin, sa mission, ses valeurs et son approche symbolique des runes nordiques."
+        />
+      </Helmet>
       <img
         src="/images/fond_Apropos.png"
         alt="Fond à propos"

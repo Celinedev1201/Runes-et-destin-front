@@ -1,11 +1,19 @@
 import LoginForm from "../../components/forms/LoginForm";
 import useLogin from "../../hooks/UseLogin";
+import { Helmet } from "react-helmet-async";
 
 export default function Connexion() {
   const login = useLogin();
 
   return (
     <main className="relative min-h-[calc(100vh-80px)] overflow-hidden">
+      <Helmet>
+        <title>Connexion - Runes et Destin</title>
+        <meta
+          name="description"
+          content="Connectez-vous à votre compte Runes et Destin pour accéder à vos tirages, interprétations et fonctionnalités personnalisées."
+        />
+      </Helmet>
       <div className="absolute inset-0">
         <img
           src="/images/fond_connexion.png"

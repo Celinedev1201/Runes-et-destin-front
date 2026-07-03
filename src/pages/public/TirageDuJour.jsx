@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getDailyDraw } from "../../services/DailyDrawService";
 import Separator from "../../components/deco/Separator";
+import { Helmet } from "react-helmet-async";
 
 const fondGlossaire = "/images/fond_glossaire.png";
 
@@ -41,6 +42,13 @@ export default function TirageDuJour() {
 
   return (
     <main className="relative min-h-screen overflow-hidden">
+      <Helmet>
+        <title>Tirage du Jour - Runes et Destin</title>
+        <meta
+          name="description"
+          content="Découvrez votre tirage du jour parmi les runes nordiques et explorez leurs significations."
+        />
+      </Helmet>
       <div className="fixed inset-0">
         <img
           src={fondGlossaire}

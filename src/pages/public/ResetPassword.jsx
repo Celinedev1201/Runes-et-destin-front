@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useParams } from "react-router";
 import { resetPassword } from "../../services/PasswordResetService";
+import { Helmet } from "react-helmet-async";
 
 export default function ResetPassword() {
   const { token } = useParams();
@@ -26,6 +27,13 @@ export default function ResetPassword() {
 
   return (
     <section className="relative min-h-[calc(100vh-80px)] overflow-hidden">
+      <Helmet>
+        <title>Réinitialisation du mot de passe - Runes et Destin</title>
+        <meta
+          name="description"
+          content="Réinitialisez votre mot de passe Runes et Destin en choisissant un nouveau mot de passe pour sécuriser votre compte."
+        />
+      </Helmet>
       <div className="absolute inset-0">
         <img
           src="/images/fond_connexion.png"

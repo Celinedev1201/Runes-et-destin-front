@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { forgotPassword } from "../../services/PasswordResetService";
+import { Helmet } from "react-helmet-async";
 
 export default function MotDePasseOublie() {
   const [email, setEmail] = useState("");
@@ -20,6 +21,13 @@ export default function MotDePasseOublie() {
 
   return (
     <section className="relative min-h-[calc(100vh-80px)] overflow-hidden">
+      <Helmet>
+        <title>Mot de passe oublié - Runes et Destin</title>
+        <meta
+          name="description"
+          content="Réinitialisez votre mot de passe Runes et Destin en entrant votre adresse email pour recevoir un lien de réinitialisation."
+        />
+      </Helmet>
       <div className="absolute inset-0">
         <img
           src="/images/fond_connexion.png"

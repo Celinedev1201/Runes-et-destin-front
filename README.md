@@ -13,12 +13,13 @@ Le projet propose différents services autour des runes :
 - Envoi automatique des consultations par email
 - Espace administrateur sécurisé
 
-##  Technologies utilisées
+## Technologies utilisées
 
 - Node.js : v24.13.1
 - React - vite : 19.2.6
 - React - router : 7.15.1
 - Tailwind : 4.3.0
+- helmet-async : 3.0.0
 
 ## Pré-requis
 
@@ -29,9 +30,10 @@ node -v
 npm -v
 ```
 
-## Installation 
+## Installation
 
 Cloner le repository :
+
 ```bash
 https://github.com/Celinedev1201/Runes-et-destin.git
 ```
@@ -41,7 +43,8 @@ Entrez dans le dossier du projet et installez les dépendances
 ```bash
 npm install
 ```
-Lancez le projet : 
+
+Lancez le projet :
 
 ```bash
 npm run dev
@@ -52,8 +55,6 @@ Le projet sera accessible sur :
 ```bash
 http://localhost:5173
 ```
-
-
 
 ## Licence
 

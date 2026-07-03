@@ -4,6 +4,7 @@ import { getRuneById } from "../../services/RuneService";
 import RuneHeader from "../../components/glossaire/RuneHeader";
 import RuneDescription from "../../components/glossaire/RuneDescription";
 import RuneAccordion from "../../components/glossaire/RuneAccordion";
+import { Helmet } from "react-helmet-async";
 
 const fondGlossaire = "/images/fond_glossaire.png";
 
@@ -31,9 +32,18 @@ export default function RuneDetails() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#070F24] text-gray-300">
-        Chargement de la rune...
-      </main>
+      <>
+        <Helmet>
+          <title>Détails de la rune - Runes et Destin</title>
+          <meta
+            name="description"
+            content="Découvrez les détails et les significations de la rune sélectionnée dans le glossaire des runes nordiques."
+          />
+        </Helmet>
+        <main className="flex min-h-screen items-center justify-center bg-[#070F24] text-gray-300">
+          Chargement de la rune...
+        </main>
+      </>
     );
   }
 

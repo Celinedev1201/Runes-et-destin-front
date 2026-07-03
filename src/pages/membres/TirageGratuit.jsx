@@ -4,6 +4,7 @@ import DrawQuestionForm from "../../components/forms/DrawQuestionForm";
 import DrawAnimation from "../../components/draws/DrawAnimation";
 import AdminButtonGold from "../../components/buttons/AdminButtonGold";
 import { createNornesDraw } from "../../services/DrawService";
+import { Helmet } from "react-helmet-async";
 
 export default function TirageGratuit() {
   const [question, setQuestion] = useState("");
@@ -49,16 +50,16 @@ export default function TirageGratuit() {
     }
   }
 
-function handleDrawComplete() {
-  setTimeout(() => {
-    setShowDescriptions(true);
+  function handleDrawComplete() {
+    setTimeout(() => {
+      setShowDescriptions(true);
 
-    descriptionsRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }, 2000);
-}
+      descriptionsRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 2000);
+  }
 
   function handleResetDraw() {
     setQuestion("");
@@ -72,6 +73,13 @@ function handleDrawComplete() {
 
   return (
     <main className="relative min-h-screen px-6 py-24 text-white">
+      <Helmet>
+        <title>Tirage des Nornes - Runes et Destin</title>
+        <meta
+          name="description"
+          content="Posez votre question et tirez gratuitement trois runes nordiques avec le tirage des Nornes pour recevoir une interprétation claire."
+        />
+      </Helmet>
       <div className="fixed inset-0">
         <img
           src="/images/fond_nornes.png"

@@ -36,11 +36,13 @@ import DashboardAdmin from "./pages/admin/DashboardAdmin";
 import UsersAdmin from "./components/tables/UsersAdmin";
 import RunesManagement from "./pages/admin/RunesManagement";
 import DrawAdmin from "./components/pages/admin/DrawAdmin";
+import { HelmetProvider } from "react-helmet-async";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
-      <Routes>
+    <HelmetProvider>
+      <BrowserRouter>
+        <Routes>
         <Route path="/" element={<PublicLayout />}>
           <Route index element={<Accueil />} />
 
@@ -141,7 +143,8 @@ createRoot(document.getElementById("root")).render(
 
           <Route path="tirages" element={<DrawAdmin />} />
         </Route>
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </HelmetProvider>
   </StrictMode>,
 );

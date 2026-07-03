@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getRunes, getRuneById } from "../../services/RuneService";
 import GlossaireFilters from "../../components/glossaire/GlossaireFilters";
 import RuneCard from "../../components/glossaire/RuneCard";
+import { Helmet } from "react-helmet-async";
 
 const fondGlossaire = "/images/fond_glossaire.png";
 const runesPerPage = 9;
@@ -93,6 +94,13 @@ export default function GlossaireDesRunes() {
 
   return (
     <main className="relative min-h-screen overflow-hidden">
+      <Helmet>
+        <title>Glossaire des Runes - Runes et Destin</title>
+        <meta
+          name="description"
+          content="Explorez le glossaire des runes nordiques, découvrez leurs significations, interprétations et bienfaits selon leur aettir et domaine."
+        />
+      </Helmet>
       <div className="fixed inset-0">
         <img
           src={fondGlossaire}

@@ -5,6 +5,7 @@ import DrawAnimationOdin from "../../components/draws/odin/DrawAnimationOdin";
 import AdminButtonGold from "../../components/buttons/AdminButtonGold";
 import DrawResultGridOdin from "../../components/draws/odin/DrawResultGridOdin";
 import { createOdinDraw } from "../../services/DrawService";
+import { Helmet } from "react-helmet-async";
 
 export default function TiragesPremium() {
   const [question, setQuestion] = useState("");
@@ -75,6 +76,13 @@ export default function TiragesPremium() {
 
   return (
     <main className="relative min-h-screen px-6 py-24 text-white">
+      <Helmet>
+        <title>Le Cercle d'Odin - Runes et Destin</title>
+        <meta
+          name="description"
+          content="Posez votre question et tirez neuf runes nordiques avec le Cercle d'Odin pour recevoir une interprétation claire et complète."
+        />
+      </Helmet>
       <div className="fixed inset-0">
         <img
           src="/images/fond_nornes.png"

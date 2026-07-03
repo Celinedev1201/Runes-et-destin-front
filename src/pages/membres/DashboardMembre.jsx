@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 
 import MemberResultsTable from "../../components/tables/MemberResultsTable";
 import {
@@ -53,6 +54,13 @@ export default function DashboardMembre() {
 
   return (
     <div className="min-w-0">
+      <Helmet>
+        <title>Dashboard - Runes et Destin</title>
+        <meta
+          name="description"
+          content="Accédez à votre dashboard pour gérer vos tirages et consulter votre historique."
+        />
+      </Helmet>
       <div className="mb-8 min-w-0">
         <h1 className="wrap-break-word font-serif text-3xl leading-tight text-white md:text-4xl">
           Bienvenue, Membre <span className="text-[#EFBB6F]">✦</span>
