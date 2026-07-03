@@ -13,13 +13,15 @@ import ProtectedRoute from "./components/routes/ProtectedRoute";
 import Accueil from "./pages/public/Accueil";
 import { HelmetProvider } from "react-helmet-async";
 
+const DEV = import.meta.env.DEV;
+
 const VerificationEmail = lazy(
   () => import("./pages/public/VerificationEmail"),
 );
 const ConfirmDeleteAccount = lazy(
   () => import("./pages/public/ConfirmDeleteAccount"),
 );
-const TestApi = lazy(() => import("./pages/public/TestApi"));
+const TestApi = DEV ? lazy(() => import("./pages/public/TestApi")) : null;
 const GlossaireDesRunes = lazy(
   () => import("./pages/public/GlossaireDesRunes"),
 );
@@ -30,7 +32,9 @@ const Connexion = lazy(() => import("./pages/public/Connexion"));
 const MotDePasseOublie = lazy(() => import("./pages/public/MotDePasseOublie"));
 const ResetPassword = lazy(() => import("./pages/public/ResetPassword"));
 const Panier = lazy(() => import("./pages/public/Panier"));
-const TestProtected = lazy(() => import("./pages/public/TestProtected"));
+const TestProtected = DEV
+  ? lazy(() => import("./pages/public/TestProtected"))
+  : null;
 const TirageDuJour = lazy(() => import("./pages/public/TirageDuJour"));
 
 const TirageGratuit = lazy(() => import("./pages/membres/TirageGratuit"));
@@ -59,8 +63,10 @@ createRoot(document.getElementById("root")).render(
             <Route path="/" element={<PublicLayout />}>
               <Route index element={<Accueil />} />
 
-              <Route path="test-api" element={<TestApi />} />
-              <Route path="test-protected" element={<TestProtected />} />
+              {DEV && <Route path="test-api" element={<TestApi />} />}
+              {DEV && (
+                <Route path="test-protected" element={<TestProtected />} />
+              )}
               <Route path="tirage-du-jour" element={<TirageDuJour />} />
 
               <Route

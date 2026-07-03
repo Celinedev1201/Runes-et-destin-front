@@ -1,5 +1,7 @@
 import API_URL from "../config/api";
 
+const storage = sessionStorage;
+
 export async function loginUser(email, password) {
   try {
     const response = await fetch(`${API_URL}/api/login`, {
@@ -86,13 +88,13 @@ export async function requestAccountDeletion() {
 }
 
 export function saveAuth(user, token) {
-  localStorage.setItem("user", JSON.stringify(user));
-  localStorage.setItem("token", token);
+  storage.setItem("user", JSON.stringify(user));
+  storage.setItem("token", token);
 }
 
 export function getUser() {
   try {
-    const user = localStorage.getItem("user");
+    const user = storage.getItem("user");
 
     return user ? JSON.parse(user) : null;
   } catch {
@@ -101,7 +103,7 @@ export function getUser() {
 }
 
 export function getToken() {
-  return localStorage.getItem("token");
+  return storage.getItem("token");
 }
 
 export function isLogged() {
@@ -109,6 +111,6 @@ export function isLogged() {
 }
 
 export function logout() {
-  localStorage.removeItem("user");
-  localStorage.removeItem("token");
+  storage.removeItem("user");
+  storage.removeItem("token");
 }
