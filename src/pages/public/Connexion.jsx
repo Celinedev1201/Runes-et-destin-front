@@ -1,6 +1,7 @@
 import LoginForm from "../../components/forms/LoginForm";
 import useLogin from "../../hooks/UseLogin";
 import { Helmet } from "react-helmet-async";
+import fondConnexion from "../../assets/optimized/fond_connexion.jpg";
 
 export default function Connexion() {
   const login = useLogin();
@@ -16,7 +17,7 @@ export default function Connexion() {
       </Helmet>
       <div className="absolute inset-0">
         <img
-          src="/images/fond_connexion.png"
+          src={fondConnexion}
           alt="Connexion"
           className="h-full w-full object-cover object-center"
         />

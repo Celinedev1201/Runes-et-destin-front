@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams } from "react-router";
 import { resetPassword } from "../../services/PasswordResetService";
 import { Helmet } from "react-helmet-async";
+import fondConnexion from "../../assets/optimized/fond_connexion.jpg";
 
 export default function ResetPassword() {
   const { token } = useParams();
@@ -36,7 +37,7 @@ export default function ResetPassword() {
       </Helmet>
       <div className="absolute inset-0">
         <img
-          src="/images/fond_connexion.png"
+          src={fondConnexion}
           alt="Réinitialisation du mot de passe"
           className="h-full w-full object-cover object-center"
         />

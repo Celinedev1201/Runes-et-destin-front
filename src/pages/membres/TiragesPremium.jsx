@@ -6,6 +6,7 @@ import AdminButtonGold from "../../components/buttons/AdminButtonGold";
 import DrawResultGridOdin from "../../components/draws/odin/DrawResultGridOdin";
 import { createOdinDraw } from "../../services/DrawService";
 import { Helmet } from "react-helmet-async";
+import fondNornes from "../../assets/optimized/fond_nornes.jpg";
 
 export default function TiragesPremium() {
   const [question, setQuestion] = useState("");
@@ -85,7 +86,7 @@ export default function TiragesPremium() {
       </Helmet>
       <div className="fixed inset-0">
         <img
-          src="/images/fond_nornes.png"
+          src={fondNornes}
           alt="Fond du Cercle d'Odin"
           className="h-full w-full object-cover object-center"
         />

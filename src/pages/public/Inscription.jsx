@@ -1,5 +1,6 @@
 import RegisterForm from "../../components/forms/RegisterForm";
 import { Helmet } from "react-helmet-async";
+import fondInscription from "../../assets/optimized/fond_inscription.jpg";
 export default function Inscription() {
   return (
     <>
@@ -13,7 +14,7 @@ export default function Inscription() {
       <main className="relative min-h-screen overflow-hidden">
         <div className="absolute inset-0 block">
           <img
-            src="../../../images/fond_inscription.png"
+            src={fondInscription}
             alt="Fond inscription"
             className="h-full w-full object-cover object-top"
           />

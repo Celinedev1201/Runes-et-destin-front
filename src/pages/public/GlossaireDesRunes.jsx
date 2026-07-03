@@ -3,8 +3,8 @@ import { getRunes, getRuneById } from "../../services/RuneService";
 import GlossaireFilters from "../../components/glossaire/GlossaireFilters";
 import RuneCard from "../../components/glossaire/RuneCard";
 import { Helmet } from "react-helmet-async";
+import fondGlossaire from "../../assets/optimized/fond_glossaire.jpg";
 
-const fondGlossaire = "/images/fond_glossaire.png";
 const runesPerPage = 9;
 
 export default function GlossaireDesRunes() {

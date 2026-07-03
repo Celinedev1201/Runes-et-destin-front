@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import fondAPropos from "../../assets/optimized/fond_Apropos.jpg";
 export default function APropos() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#070F24] pt-24">
@@ -10,7 +11,7 @@ export default function APropos() {
         />
       </Helmet>
       <img
-        src="/images/fond_Apropos.png"
+        src={fondAPropos}
         alt="Fond à propos"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />

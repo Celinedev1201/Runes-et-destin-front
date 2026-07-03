@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { forgotPassword } from "../../services/PasswordResetService";
 import { Helmet } from "react-helmet-async";
+import fondConnexion from "../../assets/optimized/fond_connexion.jpg";
 
 export default function MotDePasseOublie() {
   const [email, setEmail] = useState("");
@@ -30,7 +31,7 @@ export default function MotDePasseOublie() {
       </Helmet>
       <div className="absolute inset-0">
         <img
-          src="/images/fond_connexion.png"
+          src={fondConnexion}
           alt="Mot de passe oublié"
           className="h-full w-full object-cover object-center"
         />
