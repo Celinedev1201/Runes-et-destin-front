@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import Separator from "../../components/deco/Separator";
 import DrawQuestionForm from "../../components/forms/DrawQuestionForm";
-import DrawAnimationOdin from "../../components/draws/odin/DrawAnimationOdin";
+import DrawAnimationOdin from "../../components/draws/Odin/DrawAnimationOdin";
 import AdminButtonGold from "../../components/buttons/AdminButtonGold";
-import DrawResultGridOdin from "../../components/draws/odin/DrawResultGridOdin";
+import DrawResultGridOdin from "../../components/draws/Odin/DrawResultGridOdin";
 import { createOdinDraw } from "../../services/DrawService";
 import { Helmet } from "react-helmet-async";
 import fondNornes from "../../assets/optimized/fond_nornes-1600w.jpg";
