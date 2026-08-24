@@ -52,8 +52,8 @@ export default function useRegister() {
       return;
     }
 
-    if (password.length < 8) {
-      setError("Le mot de passe doit contenir au moins 8 caractères.");
+    if (password.length < 12) {
+      setError("Le mot de passe doit contenir au moins 12 caractères.");
       return;
     }
 
@@ -61,6 +61,16 @@ export default function useRegister() {
       setError("Le mot de passe est trop long.");
       return;
     }
+
+    if (!/\d/.test(password)) {
+  setError("Le mot de passe doit contenir au moins un chiffre.");
+  return;
+}
+
+if (!/[^\p{L}\p{N}\s]/u.test(password)) {
+  setError("Le mot de passe doit contenir au moins un caractère spécial.");
+  return;
+}
 
     if (!confirmPassword) {
       setError("La confirmation du mot de passe est obligatoire.");
