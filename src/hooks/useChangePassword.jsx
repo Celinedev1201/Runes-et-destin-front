@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { changePassword } from "../services/AuthService";
+import { getPasswordValidationError } from "../services/PasswordValidationService";
 
 export default function useChangePassword() {
   const [currentPassword, setCurrentPassword] = useState("");
@@ -26,8 +27,10 @@ export default function useChangePassword() {
       return;
     }
 
-    if (newPassword.length < 8) {
-      setError("Le nouveau mot de passe doit contenir au moins 8 caractères.");
+    const passwordError = getPasswordValidationError(newPassword);
+
+    if (passwordError) {
+      setError(passwordError);
       return;
     }
 
@@ -38,6 +41,13 @@ export default function useChangePassword() {
 
     if (newPassword !== confirmPassword) {
       setError("Les mots de passe ne correspondent pas.");
+      return;
+    }
+
+    if (newPassword === currentPassword) {
+      setError(
+        "Le nouveau mot de passe doit être différent du mot de passe actuel.",
+      );
       return;
     }
 

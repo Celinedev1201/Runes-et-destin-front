@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { registerUser } from "../services/RegisterService";
+import { getPasswordValidationError } from "../services/PasswordValidationService";
 
 export default function useRegister() {
   const navigate = useNavigate();
@@ -52,25 +53,12 @@ export default function useRegister() {
       return;
     }
 
-    if (password.length < 12) {
-      setError("Le mot de passe doit contenir au moins 12 caractères.");
+    const passwordError = getPasswordValidationError(password);
+
+    if (passwordError) {
+      setError(passwordError);
       return;
     }
-
-    if (password.length > 100) {
-      setError("Le mot de passe est trop long.");
-      return;
-    }
-
-    if (!/\d/.test(password)) {
-  setError("Le mot de passe doit contenir au moins un chiffre.");
-  return;
-}
-
-if (!/[^\p{L}\p{N}\s]/u.test(password)) {
-  setError("Le mot de passe doit contenir au moins un caractère spécial.");
-  return;
-}
 
     if (!confirmPassword) {
       setError("La confirmation du mot de passe est obligatoire.");
@@ -91,7 +79,7 @@ if (!/[^\p{L}\p{N}\s]/u.test(password)) {
 
     setMessage(
       data.message ||
-        "Votre compte a été créé avec succès. Redirection vers la connexion..."
+        "Votre compte a été créé avec succès. Redirection vers la connexion...",
     );
 
     setFirstname("");
