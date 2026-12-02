@@ -16,7 +16,11 @@ export default function RunesTable({ onEdit, refreshTable }) {
   }
 
   useEffect(() => {
-    loadRunes();
+    let active = true;
+    getRunes().then((response) => {
+      if (active && response.success) setRunes(response.runes);
+    });
+    return () => { active = false; };
   }, [refreshTable]);
 
   async function handleDelete(id) {

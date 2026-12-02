@@ -1,122 +1,176 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { StrictMode } from "react";
+import { Suspense, lazy } from "react";
+import { BrowserRouter, Route, Routes } from "react-router";
 
-function App() {
-  const [count, setCount] = useState(0)
+import PublicLayout from "./layouts/PublicLayout";
+import MemberLayout from "./layouts/MemberLayout";
+import AdminLayout from "./layouts/AdminLayout";
 
+import GuestRoute from "./components/routes/GuestRoute";
+import ProtectedRoute from "./components/routes/ProtectedRoute";
+import Accueil from "./pages/public/Accueil";
+import { HelmetProvider } from "react-helmet-async";
+
+const DEV = import.meta.env.DEV;
+
+const VerificationEmail = lazy(
+  () => import("./pages/public/VerificationEmail"),
+);
+const ConfirmDeleteAccount = lazy(
+  () => import("./pages/public/ConfirmDeleteAccount"),
+);
+const TestApi = DEV ? lazy(() => import("./pages/public/TestApi")) : null;
+const GlossaireDesRunes = lazy(
+  () => import("./pages/public/GlossaireDesRunes"),
+);
+const RuneDetails = lazy(() => import("./pages/public/RuneDetails"));
+const APropos = lazy(() => import("./pages/public/APropos"));
+const Inscription = lazy(() => import("./pages/public/Inscription"));
+const Connexion = lazy(() => import("./pages/public/Connexion"));
+const MotDePasseOublie = lazy(() => import("./pages/public/MotDePasseOublie"));
+const ResetPassword = lazy(() => import("./pages/public/ResetPassword"));
+const Panier = lazy(() => import("./pages/public/Panier"));
+const TestProtected = DEV
+  ? lazy(() => import("./pages/public/TestProtected"))
+  : null;
+const TirageDuJour = lazy(() => import("./pages/public/TirageDuJour"));
+
+const TirageGratuit = lazy(() => import("./pages/membres/TirageGratuit"));
+const TiragesPremium = lazy(() => import("./pages/membres/TiragesPremium"));
+const DashboardMembre = lazy(() => import("./pages/membres/DashboardMembre"));
+const ChangePasswordPage = lazy(
+  () => import("./pages/membres/ChangePasswordPage"),
+);
+const DeleteAccountPage = lazy(
+  () => import("./pages/membres/DeleteAccountPage"),
+);
+
+const DashboardAdmin = lazy(() => import("./pages/admin/DashboardAdmin"));
+const UsersAdmin = lazy(() => import("./components/tables/UsersAdmin"));
+const RunesManagement = lazy(() => import("./pages/admin/RunesManagement"));
+const DrawAdmin = lazy(() => import("./components/pages/admin/DrawAdmin"));
+
+const routeFallback = <div className="min-h-screen bg-[#070F24]" />;
+
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+  <StrictMode>
+    <HelmetProvider>
+      <BrowserRouter>
+        <Suspense fallback={routeFallback}>
+          <Routes>
+            <Route path="/" element={<PublicLayout />}>
+              <Route index element={<Accueil />} />
 
-      <div className="ticks"></div>
+              {DEV && <Route path="test-api" element={<TestApi />} />}
+              {DEV && (
+                <Route path="test-protected" element={<TestProtected />} />
+              )}
+              <Route path="tirage-du-jour" element={<TirageDuJour />} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+              <Route
+                path="verification-email/:token"
+                element={<VerificationEmail />}
+              />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+              <Route
+                path="confirmation-suppression-compte/:token"
+                element={<ConfirmDeleteAccount />}
+              />
+
+              <Route
+                path="mot-de-passe-oublie"
+                element={<MotDePasseOublie />}
+              />
+
+              <Route path="reset-password/:token" element={<ResetPassword />} />
+
+              <Route
+                path="glossaire-des-runes"
+                element={<GlossaireDesRunes />}
+              />
+
+              <Route path="glossaire-des-runes/:id" element={<RuneDetails />} />
+
+              <Route path="a-propos" element={<APropos />} />
+
+              <Route path="panier" element={<Panier />} />
+
+              <Route
+                path="inscription"
+                element={
+                  <GuestRoute>
+                    <Inscription />
+                  </GuestRoute>
+                }
+              />
+
+              <Route
+                path="connexion"
+                element={
+                  <GuestRoute>
+                    <Connexion />
+                  </GuestRoute>
+                }
+              />
+
+              <Route
+                path="tirage-gratuit"
+                element={
+                  <ProtectedRoute>
+                    <TirageGratuit />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="tirages-premium"
+                element={
+                  <ProtectedRoute>
+                    <TiragesPremium />
+                  </ProtectedRoute>
+                }
+              />
+            </Route>
+
+            <Route
+              path="/dashboard-membre"
+              element={
+                <ProtectedRoute role="member">
+                  <MemberLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<DashboardMembre />} />
+
+              <Route
+                path="modifier-mot-de-passe"
+                element={<ChangePasswordPage />}
+              />
+
+              <Route path="supprimer-compte" element={<DeleteAccountPage />} />
+            </Route>
+
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute role="admin">
+                  <AdminLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<DashboardAdmin />} />
+
+              <Route path="users" element={<UsersAdmin />} />
+
+              <Route path="runes" element={<RunesManagement />} />
+
+              <Route path="tirages" element={<DrawAdmin />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </HelmetProvider>
+  </StrictMode>
+);
 }
-
-export default App

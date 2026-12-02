@@ -10,20 +10,6 @@ export default function DrawAdmin() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
 
-  async function loadResults() {
-    setLoading(true);
-
-    const response = await getAdminResults();
-
-    if (response.success) {
-      setResults(response.results);
-    } else {
-      setMessage(response.message || "Impossible de charger les tirages.");
-    }
-
-    setLoading(false);
-  }
-
   async function handleDelete(id) {
     const confirmDelete = window.confirm(
       "Voulez-vous vraiment supprimer ce tirage ?",
@@ -46,7 +32,17 @@ export default function DrawAdmin() {
   }
 
   useEffect(() => {
-    loadResults();
+    let active = true;
+    getAdminResults().then((response) => {
+      if (!active) return;
+      if (response.success) {
+        setResults(response.results);
+      } else {
+        setMessage(response.message || "Impossible de charger les tirages.");
+      }
+      setLoading(false);
+    });
+    return () => { active = false; };
   }, []);
 
   return (

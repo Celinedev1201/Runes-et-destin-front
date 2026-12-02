@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import RuneInfos from "../pages/admin/RuneInfos";
 import RuneInterpretations from "../pages/admin/RuneInterpretations";
 import RunePreview from "../pages/admin/RunePreview";
@@ -28,33 +28,24 @@ export default function RuneForm({ runeToEdit, onSuccess, onCancel }) {
   const [page, setPage] = useState(1);
   const [message, setMessage] = useState("");
   const [isSaving, setIsSaving] = useState(false);
-  const [rune, setRune] = useState(emptyRune);
-  const [interpretations, setInterpretations] = useState({});
-
-  const totalPages = categories.length + 2;
-  const currentCategory = categories[page - 2];
-  const isEditing = Boolean(runeToEdit);
-
-  useEffect(() => {
-    if (!runeToEdit) {
-      setRune(emptyRune);
-      setInterpretations({});
-      setPage(1);
-      return;
-    }
-
-    setRune({
+  const [rune, setRune] = useState(() => {
+    if (!runeToEdit) return { ...emptyRune };
+    return {
       nom: runeToEdit.nom || "",
       symbole: runeToEdit.symbole || "",
       aettir: runeToEdit.aettir || "",
       etat: runeToEdit.etat || "droite",
       description_courte: runeToEdit.description_courte || "",
       description_generale: runeToEdit.description_generale || "",
-    });
+    };
+  });
+  const [interpretations, setInterpretations] = useState(() => ({
+    ...(runeToEdit?.interpretations || {}),
+  }));
 
-    setInterpretations(runeToEdit.interpretations || {});
-    setPage(1);
-  }, [runeToEdit]);
+  const totalPages = categories.length + 2;
+  const currentCategory = categories[page - 2];
+  const isEditing = Boolean(runeToEdit);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -141,7 +132,10 @@ export default function RuneForm({ runeToEdit, onSuccess, onCancel }) {
           <AdminButtonGold
             text="Suivant"
             disabled={isSaving}
-            onClick={() => setPage(page + 1)}
+            onClick={(event) => {
+              event.preventDefault();
+              setPage(page + 1);
+            }}
           />
         ) : (
           <AdminButtonGold

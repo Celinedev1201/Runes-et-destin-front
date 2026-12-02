@@ -59,7 +59,16 @@ export default function UsersAdmin() {
   }
 
   useEffect(() => {
-    loadUsers();
+    let active = true;
+    getUsers().then((data) => {
+      if (!active) return;
+      if (!data.success) {
+        setError(data.message || "Erreur lors du chargement.");
+        return;
+      }
+      setUsers(data.users);
+    });
+    return () => { active = false; };
   }, []);
 
   function RoleButtons({ user }) {

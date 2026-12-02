@@ -6,3 +6,8 @@ dist-ssr
 .env.*
 !.env.exemple
 *.log
+test-results/
+
+playwright-report/
+
+coverage/

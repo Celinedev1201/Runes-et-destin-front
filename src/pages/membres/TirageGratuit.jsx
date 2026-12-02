@@ -142,7 +142,7 @@ export default function TirageGratuit() {
 
             {showDescriptions && (
               <section ref={descriptionsRef} className="mt-20 text-left">
-                <h2 className="text-center font-serif text-3xl uppercase tracking-[0.18em] text-[#EFBB6F]">
+                <h2 className="text-center font-serif text-3xl! uppercase tracking-[0.18em] text-[#EFBB6F]">
                   Interprétations
                 </h2>
 

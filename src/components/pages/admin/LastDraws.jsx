@@ -8,16 +8,14 @@ export default function LastDraws() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    loadDraws();
+    let active = true;
+    getAdminResults().then((response) => {
+      if (active && response.success) {
+        setDraws(response.results.slice(0, 5));
+      }
+    });
+    return () => { active = false; };
   }, []);
-
-  async function loadDraws() {
-    const response = await getAdminResults();
-
-    if (response.success) {
-      setDraws(response.results.slice(0, 5));
-    }
-  }
 
   function formatDate(date) {
     if (!date) {

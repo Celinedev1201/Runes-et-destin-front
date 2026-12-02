@@ -28,3 +28,10 @@ Dossier_examen_DWWM_Celine_Devaux_FRONT_VERSION_DETAILLEE.docx
 _dossier_work
 dossier_images
 Dossier_examen_DWWM_Celine_Devaux_FRONT_VERSION_33_PAGES.docx
+
+# Rapport de couverture des tests
+coverage/
+
+test-results/
+
+playwright-report/
