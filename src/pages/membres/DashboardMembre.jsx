@@ -12,20 +12,6 @@ export default function DashboardMembre() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
 
-  async function loadResults() {
-    setLoading(true);
-
-    const response = await getMemberResults();
-
-    if (response.success) {
-      setResults(response.results);
-    } else {
-      setMessage(response.message || "Impossible de charger vos tirages.");
-    }
-
-    setLoading(false);
-  }
-
   async function handleDelete(id) {
     const confirmDelete = window.confirm(
       "Voulez-vous vraiment supprimer ce tirage ?",
@@ -49,7 +35,17 @@ export default function DashboardMembre() {
   }
 
   useEffect(() => {
-    loadResults();
+    let active = true;
+    getMemberResults().then((response) => {
+      if (!active) return;
+      if (response.success) {
+        setResults(response.results);
+      } else {
+        setMessage(response.message || "Impossible de charger vos tirages.");
+      }
+      setLoading(false);
+    });
+    return () => { active = false; };
   }, []);
 
   return (

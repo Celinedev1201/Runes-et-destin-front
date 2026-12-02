@@ -3,7 +3,6 @@ import AdminStats from "../../components/pages/admin/AdminStats";
 import LastMembers from "../../components/pages/admin/LastMembers";
 import LastDraws from "../../components/pages/admin/LastDraws";
 import RunesAdmin from "../../components/pages/admin/RunesAdmin";
-import DrawAdmin from "../../components/pages/admin/DrawAdmin";
 
 export default function DashboardAdmin() {
   const user = getUser();

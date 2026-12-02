@@ -4,7 +4,6 @@ import { resetPassword } from "../../services/PasswordResetService";
 import { Helmet } from "react-helmet-async";
 import fondConnexion from "../../assets/optimized/fond_connexion-1600w.jpg";
 import ResponsiveBackgroundImage from "../../components/deco/ResponsiveBackgroundImage";
-import { getPasswordValidationError } from "../../services/PasswordValidationService";
 
 export default function ResetPassword() {
   const { token } = useParams();

@@ -6,6 +6,7 @@ import AdminButtonGold from "../../components/buttons/AdminButtonGold";
 
 export default function RunesManagement() {
   const [showForm, setShowForm] = useState(false);
+  const [formSession, setFormSession] = useState(0);
   const [runeToEdit, setRuneToEdit] = useState(null);
   const [refreshTable, setRefreshTable] = useState(false);
 
@@ -13,6 +14,7 @@ export default function RunesManagement() {
     const response = await getRuneById(id);
 
     if (response.success) {
+      setFormSession((value) => value + 1);
       setRuneToEdit({
         ...response.rune,
         interpretations: response.interpretations,
@@ -50,6 +52,7 @@ export default function RunesManagement() {
           <AdminButtonGold
             text="Ajouter une rune"
             onClick={() => {
+              setFormSession((value) => value + 1);
               setRuneToEdit(null);
               setShowForm(true);
             }}
@@ -59,6 +62,7 @@ export default function RunesManagement() {
         {showForm && (
           <div className="mt-8">
             <RuneForm
+              key={formSession}
               runeToEdit={runeToEdit}
               onSuccess={handleSuccess}
               onCancel={handleCancel}

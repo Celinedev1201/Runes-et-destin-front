@@ -55,10 +55,6 @@ export default function GlossaireDesRunes() {
     loadRunes();
   }, []);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchName, selectedAettir, selectedDomaine, searchBienfaits]);
-
   const aettirs = [...new Set(runes.map((rune) => rune.aettir))];
 
   const filteredRunes = runes.filter((rune) => {
@@ -125,13 +121,25 @@ export default function GlossaireDesRunes() {
 
         <GlossaireFilters
           searchName={searchName}
-          setSearchName={setSearchName}
+          setSearchName={(value) => {
+            setSearchName(value);
+            setCurrentPage(1);
+          }}
           selectedAettir={selectedAettir}
-          setSelectedAettir={setSelectedAettir}
+          setSelectedAettir={(value) => {
+            setSelectedAettir(value);
+            setCurrentPage(1);
+          }}
           selectedDomaine={selectedDomaine}
-          setSelectedDomaine={setSelectedDomaine}
+          setSelectedDomaine={(value) => {
+            setSelectedDomaine(value);
+            setCurrentPage(1);
+          }}
           searchBienfaits={searchBienfaits}
-          setSearchBienfaits={setSearchBienfaits}
+          setSearchBienfaits={(value) => {
+            setSearchBienfaits(value);
+            setCurrentPage(1);
+          }}
           aettirs={aettirs}
           domaines={domaines}
         />
