@@ -54,6 +54,11 @@ Le projet sera accessible sur :
 
 ```bash
 http://localhost:5173
+
+
+## Environnement Docker
+
+Voir [l’installation, les tests et les scans Trivy](https://github.com/Celinedev1201/Runes-et-destin-back#environnement-local-avec-docker-compose).
 ```
 
 ## Licence
