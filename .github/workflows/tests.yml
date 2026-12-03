@@ -1,0 +1,170 @@
+name: Tests frontend
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Qualité, tests React et parcours navigateur
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+
+    env:
+      CI: "true"
+
+    defaults:
+      run:
+        working-directory: Runes-et-destin-front
+
+    steps:
+      - name: Récupérer le front à tester
+        uses: actions/checkout@v7
+        with:
+          path: Runes-et-destin-front
+          persist-credentials: false
+
+      - name: Récupérer le back pour les tests navigateur
+        uses: actions/checkout@v7
+        with:
+          repository: Celinedev1201/Runes-et-destin-back
+          ref: main
+          path: Runes-et-destin-back
+          persist-credentials: false
+
+      - name: Installer Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26.14.0"
+          cache: npm
+          cache-dependency-path: Runes-et-destin-front/package-lock.json
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Vérifier ESLint
+        run: npm run lint -- --max-warnings 0
+
+      - name: Lancer les tests React
+        run: npm test
+
+      - name: Vérifier le build
+        run: npm run build
+
+      - name: Installer Chromium et ses dépendances
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Vérifier la configuration Docker des tests navigateur
+        working-directory: Runes-et-destin-back
+        run: >-
+          docker compose
+          -f compose.functional.yaml
+          -f compose.e2e.yaml
+          config --quiet
+
+      - name: Construire les images de test
+        working-directory: Runes-et-destin-back
+        run: >-
+          docker compose
+          -f compose.functional.yaml
+          -f compose.e2e.yaml
+          build --pull api-test db-test front-test
+
+      - name: Préparer l’image du simulateur d’e-mails
+        run: docker tag runes-front:e2e runes-front:dev
+
+      - name: Préparer les certificats temporaires
+        working-directory: Runes-et-destin-back
+        run: >-
+          docker compose
+          -f compose.functional.yaml
+          -f compose.e2e.yaml
+          run --rm --no-deps prepare
+
+      - name: Démarrer l’application de test
+        working-directory: Runes-et-destin-back
+        run: >-
+          docker compose
+          -f compose.functional.yaml
+          -f compose.e2e.yaml
+          up -d --wait front-test
+
+      - name: Lancer les tests navigateur
+        run: npm run test:e2e
+
+      - name: Conserver le rapport Playwright
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapport-playwright
+          path: |
+            Runes-et-destin-front/playwright-report/
+            Runes-et-destin-front/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Afficher les journaux en cas d’échec
+        if: failure()
+        working-directory: Runes-et-destin-back
+        run: >-
+          docker compose
+          -f compose.functional.yaml
+          -f compose.e2e.yaml
+          logs --no-color --tail 100
+
+      - name: Nettoyer l’environnement de test
+        if: always()
+        working-directory: Runes-et-destin-back
+        run: >-
+          docker compose
+          -f compose.functional.yaml
+          -f compose.e2e.yaml
+          down --volumes --remove-orphans
+
+  securite:
+    name: Trivy — front
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Construire l’image à analyser
+        run: docker build --pull --tag runes-front:ci .
+
+      - name: Exporter l’image
+        run: docker save --output "$RUNNER_TEMP/image.tar" runes-front:ci
+
+      - name: Analyser les vulnérabilités avec Trivy
+        run: |
+          mkdir -p trivy-reports
+          docker run --rm \
+            --mount "type=bind,source=$RUNNER_TEMP/image.tar,target=/scan/image.tar,readonly" \
+            --mount "type=bind,source=$PWD/trivy-reports,target=/reports" \
+            aquasec/trivy:0.77.0 image \
+            --scanners vuln \
+            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
+            --ignore-unfixed=false \
+            --ignorefile /dev/null \
+            --exit-code 1 \
+            --format json \
+            --output /reports/trivy.json \
+            --input /scan/image.tar
+
+      - name: Conserver le rapport Trivy
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: trivy-front
+          path: trivy-reports/
+          retention-days: 7
+          if-no-files-found: ignore
