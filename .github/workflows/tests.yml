@@ -193,3 +193,66 @@ jobs:
           docker push "$reference"
 
           printf '%s\n' "Image publiée : $reference" >> "$GITHUB_STEP_SUMMARY"
+
+  notification:
+    name: Notifier Discord
+    needs: [frontend, securite]
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions: {}
+
+    steps:
+      - name: Envoyer le résultat du front
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ vars.DISCORD_CHANNEL_ID }}
+          RESULTAT_TESTS: ${{ needs.frontend.result }}
+          RESULTAT_PUBLICATION: ${{ needs.securite.result }}
+        run: |
+          if [[ -z "$DISCORD_BOT_TOKEN" || -z "$DISCORD_CHANNEL_ID" ]]; then
+            echo "::error::Le jeton du bot ou l'identifiant du salon est manquant."
+            exit 1
+          fi
+
+          lien="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          if [[ "$RESULTAT_TESTS" == "success" && "$RESULTAT_PUBLICATION" == "success" ]]; then
+            resultat="✅ FRONT : tests validés et image publiée sur GHCR."
+          elif [[ "$RESULTAT_TESTS" == "cancelled" || "$RESULTAT_PUBLICATION" == "cancelled" ]]; then
+            resultat="⚪ FRONT : exécution annulée. Consulte le journal GitHub."
+          elif [[ "$RESULTAT_TESTS" != "success" ]]; then
+            resultat="❌ FRONT : contrôles de qualité ou tests en échec. Publication non lancée."
+          else
+            resultat="❌ FRONT : échec pendant la construction, le contrôle ou la publication de l’image."
+          fi
+
+          message=$(printf '%s\n' \
+            "$resultat" \
+            "Commit : $GITHUB_SHA" \
+            "Détails : $lien")
+
+          if [[ "$RESULTAT_TESTS" == "success" && "$RESULTAT_PUBLICATION" == "success" ]]; then
+            reference="ghcr.io/${GITHUB_REPOSITORY,,}:sha-$GITHUB_SHA"
+            message=$(printf '%s\n' "$message" "Image : $reference")
+          fi
+
+          jq -n \
+            --arg content "$message" \
+            '{content: $content, allowed_mentions: {parse: []}}' \
+            > "$RUNNER_TEMP/message.json"
+
+          if ! curl --fail-with-body --silent --show-error \
+            --connect-timeout 10 \
+            --max-time 30 \
+            --request POST \
+            --header "Authorization: Bot $DISCORD_BOT_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data-binary @"$RUNNER_TEMP/message.json" \
+            --output "$RUNNER_TEMP/reponse.json" \
+            "https://discord.com/api/v10/channels/$DISCORD_CHANNEL_ID/messages"; then
+            jq '{code, message}' "$RUNNER_TEMP/reponse.json" || true
+            exit 1
+          fi
+
+          echo "Notification envoyée à Discord."
